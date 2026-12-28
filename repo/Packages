@@ -1,0 +1,23 @@
+Package: com.flipanybag7.chameleon
+Name: Chameleon
+Version: 1.9.81
+Architecture: iphoneos-arm64
+Filename: debs/com.flipanybag7.chameleon_1.9.81_iphoneos-arm64.deb
+Size: 1923320
+MD5sum: 431ea3fa5fa92a8cc2bf3c099b3982db
+SHA256: ee39456623047cd6963e41890d59a8527af5d4f23940adaf7bfe5110e5f86160
+SHA1: a381483dc2c591e0d631ddc48d7ffc2dfa6deffe
+Section: Tweaks
+Priority: optional
+Maintainer: flipanybag7
+Author: flipanybag7
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Description: Per-app containers for rootless iOS, switched by a root daemon
+ Separate logins, caches, keychain namespaces, per-container device identity,
+ proxy and location, iCloud/DeviceCheck/push isolation, a launch chooser and
+ linked Google/Meta family containers. Rootless iOS 15-18, arm64. Device
+ evidence covers iOS 15.8 / iPhone9,3 / Dopamine for one app. A per-device
+ licence is required for container changes.
+Depiction: https://YOUR-SITE.vercel.app/repo/
+Homepage: https://YOUR-SITE.vercel.app/
+

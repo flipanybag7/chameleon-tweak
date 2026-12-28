@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="ch-logo-title ch-logo-desc">
+  <title id="ch-logo-title">Chameleon</title>
+  <desc id="ch-logo-desc">Three stacked container layers in a cyan-to-purple gradient, with a cyan eye.</desc>
+  <defs>
+    <linearGradient id="ch-logo-gradient" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset=".48" stop-color="#5C82FF"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0E182B"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="none" stroke="url(#ch-logo-gradient)" stroke-width="2.5"/>
+  <rect x="17" y="20" width="30" height="7" rx="3.5" fill="url(#ch-logo-gradient)"/>
+  <rect x="13" y="30" width="38" height="7" rx="3.5" fill="url(#ch-logo-gradient)" opacity=".8"/>
+  <rect x="19" y="40" width="26" height="7" rx="3.5" fill="url(#ch-logo-gradient)" opacity=".6"/>
+  <circle cx="47" cy="16" r="4" fill="#22D3EE" stroke="#050913" stroke-width="1.5"/>
+</svg>

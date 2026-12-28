@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050913">
+  <title>Chameleon — per-app containers for rootless iOS</title>
+  <meta name="description" content="Chameleon gives one app several independent logins and data sets on a rootless jailbreak. Separate containers, keychain namespaces, per-container identity, proxy and location, switched by a root daemon.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">Chameleon</span>
+        <span class="brand-sub">per-app containers</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#app">The app</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#status">Evidence</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-cta" href="#install">Install</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO ------------------------------------------------------------------
+         Tagline is option 1 from docs/sales/short-blurb.md. The fine print and
+         the evidence section keep the "phones" metaphor from becoming an Apple
+         identity claim: the spoofed values are app-visible only.
+         ---------------------------------------------------------------------- -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Rootless iOS 15–18 · arm64</p>
+          <h1 id="hero-title">Chameleon</h1>
+          <p class="tagline">One app. As many phones as you need.</p>
+          <p class="lede">
+            Chameleon gives a single app several complete data sets on a rootless iPhone —
+            separate logins, caches, preferences and keychain namespaces, switched by a root
+            daemon that journals and verifies every move. Create a second container for another
+            account, then choose which one the app starts in. Each container can carry its own
+            app-visible device answers, proxy, location and isolation options.
+          </p>
+
+          <div class="hero-actions">
+            <!-- The stable download link. site/scripts/build.sh copies the current
+                 versioned package to this "latest" name; repo/Packages points at the
+                 versioned file. -->
+            <a class="btn btn-primary" href="repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb" download>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Download latest .deb
+            </a>
+            <a class="btn btn-secondary" href="repo/">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 5h14v4H5zM5 11h14v4H5zM5 17h14v2H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="7.5" cy="7" r=".8" fill="currentColor"/>
+                <circle cx="7.5" cy="13" r=".8" fill="currentColor"/>
+              </svg>
+              Install via Sileo (repo)
+            </a>
+          </div>
+
+          <p class="hero-meta">
+            <!-- Version text: update this string when ios/control bumps. The package
+                 index is regenerated from ios/control by scripts/build.sh. -->
+            <span class="meta-pill">Version 1.9.81</span>
+            <span>iphoneos-arm64</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <a href="#status">Verification status</a>
+          </p>
+          <p class="hero-fineprint">
+            App-visible identity only: the modem, the network and Apple still see the real device.
+            Container switching is device-verified for one app on one device; most other features
+            are implemented but not yet device-verified.
+          </p>
+        </div>
+
+        <div class="hero-art">
+          <figure class="hero-figure">
+            <svg class="hero-svg" viewBox="0 0 480 540" role="img" aria-labelledby="hero-art-title">
+              <title id="hero-art-title">A phone showing Chameleon's container list: Container 1 live, Container 2 stashed, Container 3 queued, with add and delete controls and a journaled-move panel.</title>
+              <defs>
+                <linearGradient id="hero-stroke" x1="120" y1="48" x2="360" y2="504" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#22D3EE"/>
+                  <stop offset=".5" stop-color="#5C82FF"/>
+                  <stop offset="1" stop-color="#A855F7"/>
+                </linearGradient>
+                <linearGradient id="hero-button" x1="142" y1="0" x2="338" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#22D3EE"/>
+                  <stop offset=".55" stop-color="#5C82FF"/>
+                  <stop offset="1" stop-color="#A855F7"/>
+                </linearGradient>
+                <radialGradient id="hero-halo" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#22D3EE" stop-opacity=".17"/>
+                  <stop offset=".58" stop-color="#A855F7" stop-opacity=".09"/>
+                  <stop offset="1" stop-color="#050913" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <circle cx="240" cy="276" r="228" fill="url(#hero-halo)"/>
+
+              <!-- Phone -->
+              <rect x="120" y="48" width="240" height="456" rx="40" fill="#0b1425" stroke="url(#hero-stroke)" stroke-width="2"/>
+              <rect x="132" y="60" width="216" height="432" rx="28" fill="#050a14"/>
+              <rect x="200" y="68" width="80" height="20" rx="10" fill="#02060f"/>
+
+              <text x="150" y="91" fill="#f7f7f7" font-size="11" font-weight="700">9:41</text>
+              <rect x="300" y="86" width="3" height="7" rx="1.5" fill="#f7f7f7" opacity=".65"/>
+              <rect x="305" y="83" width="3" height="10" rx="1.5" fill="#f7f7f7" opacity=".65"/>
+              <rect x="310" y="80" width="3" height="13" rx="1.5" fill="#f7f7f7" opacity=".65"/>
+              <rect x="324" y="80" width="18" height="9" rx="2.5" fill="none" stroke="#f7f7f7" stroke-width="1" opacity=".55"/>
+              <rect x="326" y="82" width="11" height="5" rx="1.5" fill="#34D399"/>
+
+              <!-- App header -->
+              <rect x="144" y="104" width="34" height="34" rx="9" fill="#A855F7"/>
+              <circle cx="161" cy="121" r="8" fill="#050a14" opacity=".4"/>
+              <text x="188" y="120" fill="#f7f7f7" font-size="14" font-weight="700">Instagram</text>
+              <text x="188" y="137" fill="#8a93a6" font-size="10">Containers</text>
+
+              <!-- Container rows -->
+              <rect x="142" y="156" width="196" height="48" rx="11" fill="rgba(34,211,238,.065)" stroke="rgba(34,211,238,.42)"/>
+              <circle cx="158" cy="180" r="5" fill="#34D399"/>
+              <text x="171" y="175" fill="#f7f7f7" font-size="11" font-weight="700">Container 1</text>
+              <text x="171" y="191" fill="#8a93a6" font-size="8">live · keychain · identity</text>
+              <rect x="288" y="166" width="38" height="16" rx="8" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+              <text x="307" y="177" fill="#34D399" font-size="6.5" font-weight="700" text-anchor="middle">LIVE</text>
+
+              <rect x="142" y="212" width="196" height="48" rx="11" fill="#0e182b" stroke="rgba(34,211,238,.2)"/>
+              <circle cx="158" cy="236" r="5" fill="#8a93a6"/>
+              <text x="171" y="231" fill="#f7f7f7" font-size="11" font-weight="700">Container 2</text>
+              <text x="171" y="247" fill="#8a93a6" font-size="8">stashed · parked data</text>
+              <rect x="288" y="222" width="38" height="16" rx="8" fill="rgba(138,147,166,.1)" stroke="rgba(138,147,166,.35)"/>
+              <text x="307" y="233" fill="#8a93a6" font-size="6.5" font-weight="700" text-anchor="middle">STASHED</text>
+
+              <rect x="142" y="268" width="196" height="48" rx="11" fill="#0e182b" stroke="rgba(34,211,238,.2)"/>
+              <circle cx="158" cy="292" r="5" fill="#fbbf24"/>
+              <text x="171" y="287" fill="#f7f7f7" font-size="11" font-weight="700">Container 3</text>
+              <text x="171" y="303" fill="#8a93a6" font-size="8">queued · apply at launch</text>
+              <rect x="288" y="278" width="38" height="16" rx="8" fill="rgba(251,191,36,.1)" stroke="rgba(251,191,36,.4)"/>
+              <text x="307" y="289" fill="#fbbf24" font-size="6.5" font-weight="700" text-anchor="middle">QUEUED</text>
+
+              <rect x="142" y="324" width="196" height="38" rx="10" fill="none" stroke="rgba(34,211,238,.4)" stroke-width="1" stroke-dasharray="4 5"/>
+              <text x="240" y="347" fill="#22D3EE" font-size="9" text-anchor="middle">+ Add new container</text>
+
+              <!-- Journal panel -->
+              <rect x="142" y="374" width="196" height="64" rx="11" fill="#0e182b" stroke="rgba(168,85,247,.32)"/>
+              <text x="154" y="393" fill="#f7f7f7" font-size="9" font-weight="700">Journaled move</text>
+              <text x="154" y="410" fill="#8a93a6" font-size="8">park → install → verify</text>
+              <rect x="154" y="420" width="172" height="4" rx="2" fill="rgba(138,147,166,.28)"/>
+              <rect x="154" y="420" width="120" height="4" rx="2" fill="#22D3EE"/>
+
+              <rect x="142" y="452" width="196" height="32" rx="10" fill="url(#hero-button)"/>
+              <text x="240" y="472" fill="#041018" font-size="10.5" font-weight="700" text-anchor="middle">Open live container</text>
+
+              <!-- Floating architecture notes -->
+              <rect x="14" y="142" width="98" height="82" rx="12" fill="#0e182b" stroke="rgba(168,85,247,.32)"/>
+              <text x="26" y="162" fill="#8a93a6" font-size="7" font-weight="700" letter-spacing="1">ROOT</text>
+              <text x="26" y="179" fill="#f7f7f7" font-size="12" font-weight="700">daemon</text>
+              <text x="26" y="195" fill="#8a93a6" font-size="9">journals</text>
+              <text x="26" y="208" fill="#8a93a6" font-size="9">every move</text>
+
+              <rect x="366" y="336" width="104" height="78" rx="12" fill="#0e182b" stroke="rgba(34,211,238,.3)"/>
+              <path d="M377 355 l3 3 l6 -7" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="392" y="360" fill="#34D399" font-size="7" font-weight="700" letter-spacing="1">VERIFIED</text>
+              <text x="378" y="380" fill="#f7f7f7" font-size="11" font-weight="700">every move</text>
+              <text x="378" y="395" fill="#8a93a6" font-size="8">parked + checked</text>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -------------------------------------------------------------- -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What it does</p>
+          <h2 id="features-title">One app. Several complete lives.</h2>
+          <p class="section-lede">
+            A container is one application's whole data container. The root daemon owns the
+            store outside every app home, parks the outgoing data and installs the incoming
+            data one top-level entry at a time. Everything below describes 1.9.81; the limits
+            travel with the capability.
+          </p>
+          <p class="section-note">
+            Evidence status: container switching is device-verified for one app; most other
+            features below are implemented but not yet device-verified.
+            <a href="#status">Read where the evidence stands</a>.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-switching-title">
+                <title id="art-switching-title">A phone outline with three app containers, one live, plus journal and verification notes.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+                <rect class="m-panel" x="132" y="8" width="136" height="212" rx="24"/>
+                <rect class="m-bg" x="142" y="20" width="116" height="188" rx="16"/>
+                <text class="m-muted" x="200" y="36" font-size="7.5" text-anchor="middle" letter-spacing="1">CONTAINERS</text>
+                <text class="m-text" x="152" y="52" font-size="10" font-weight="700">Instagram</text>
+
+                <rect class="m-panel-hi" x="152" y="60" width="96" height="30" rx="8"/>
+                <circle class="m-green" cx="161" cy="75" r="3.5"/>
+                <text class="m-text" x="170" y="73" font-size="8.5" font-weight="700">Container 1</text>
+                <text class="m-muted" x="170" y="84" font-size="7">live</text>
+
+                <rect class="m-panel" x="152" y="94" width="96" height="30" rx="8"/>
+                <circle class="m-muted" cx="161" cy="109" r="3.5"/>
+                <text class="m-text" x="170" y="107" font-size="8.5" font-weight="700">Container 2</text>
+                <text class="m-muted" x="170" y="118" font-size="7">stashed</text>
+
+                <rect class="m-panel" x="152" y="128" width="96" height="30" rx="8"/>
+                <circle class="m-amber" cx="161" cy="143" r="3.5"/>
+                <text class="m-text" x="170" y="141" font-size="8.5" font-weight="700">Container 3</text>
+                <text class="m-muted" x="170" y="152" font-size="7">queued</text>
+
+                <rect class="m-cyan" x="152" y="172" width="96" height="26" rx="7"/>
+                <text class="m-dark" x="200" y="189" font-size="8" font-weight="700" text-anchor="middle">Switch &amp; launch</text>
+
+                <rect class="m-panel" x="16" y="32" width="92" height="58" rx="10"/>
+                <text class="m-muted" x="28" y="50" font-size="7" font-weight="700" letter-spacing="1">JOURNAL</text>
+                <text class="m-soft" x="28" y="64" font-size="8.5">planned first</text>
+                <text class="m-muted" x="28" y="78" font-size="7.5">before each move</text>
+
+                <rect class="m-panel" x="292" y="150" width="92" height="58" rx="10"/>
+                <text class="m-green" x="304" y="168" font-size="7" font-weight="700" letter-spacing="1">VERIFIED</text>
+                <text class="m-soft" x="304" y="182" font-size="8.5">then checked</text>
+                <text class="m-muted" x="304" y="196" font-size="7.5">both sides present</text>
+
+                <line class="m-dash" x1="108" y1="70" x2="128" y2="70"/>
+                <line class="m-dash" x1="272" y1="175" x2="292" y2="175"/>
+                <text class="m-muted" x="16" y="232" font-size="8">Nothing moves while the app runs.</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Containers</p>
+            <h3>Container switching</h3>
+            <p>
+              Chameleon keeps several complete data sets for the same app: Documents, Library,
+              caches and preferences. When you switch, the root daemon stops the app, parks the
+              live set in its own container, and installs the one you chose, journaling each
+              top-level move before it happens and verifying it after. The app's container root
+              and the container manager's metadata never move — only the app's own entries do.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              Switching is two-step by design: choose, then launch. Verification is structural
+              (journal record, both sides present, manifest and entry-count checks), not a hash
+              of every file. The published device evidence covers one app on one device; a round
+              trip returned its home byte-identical.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-identity-title">
+                <title id="art-identity-title">An app-visible identity card with device fields and a per-container web fingerprint card.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+
+                <rect class="m-panel" x="14" y="22" width="182" height="194" rx="11"/>
+                <text class="m-muted" x="28" y="44" font-size="7.5" font-weight="700" letter-spacing="1">DEVICE IDENTITY</text>
+                <text class="m-text" x="28" y="62" font-size="11" font-weight="700">Per container</text>
+
+                <text class="m-muted" x="28" y="84" font-size="8">Model</text>
+                <text class="m-soft" x="184" y="84" font-size="8.5" text-anchor="end">iPhone 8</text>
+                <line class="m-line" x1="28" y1="92" x2="184" y2="92"/>
+                <text class="m-muted" x="28" y="108" font-size="8">iOS</text>
+                <text class="m-soft" x="184" y="108" font-size="8.5" text-anchor="end">15.8</text>
+                <line class="m-line" x1="28" y1="116" x2="184" y2="116"/>
+                <text class="m-muted" x="28" y="132" font-size="8">Serial</text>
+                <text class="m-soft" x="184" y="132" font-size="8.5" text-anchor="end">F2L••••</text>
+                <line class="m-line" x1="28" y1="140" x2="184" y2="140"/>
+                <text class="m-muted" x="28" y="156" font-size="8">IMEI</text>
+                <text class="m-soft" x="184" y="156" font-size="8.5" text-anchor="end">35••••••</text>
+                <line class="m-line" x1="28" y1="164" x2="184" y2="164"/>
+                <text class="m-muted" x="28" y="180" font-size="8">Carrier</text>
+                <text class="m-soft" x="184" y="180" font-size="8.5" text-anchor="end">Carrier</text>
+                <line class="m-line" x1="28" y1="188" x2="184" y2="188"/>
+                <text class="m-muted" x="28" y="204" font-size="8">IDFV</text>
+                <text class="m-soft" x="184" y="204" font-size="8.5" text-anchor="end">per-container seed</text>
+
+                <rect class="m-panel" x="210" y="22" width="176" height="194" rx="11"/>
+                <rect class="m-panel-hi" x="324" y="28" width="48" height="16" rx="8"/>
+                <text class="m-cyan" x="348" y="39" font-size="6.5" font-weight="700" text-anchor="middle">OPT-IN</text>
+                <text class="m-muted" x="224" y="44" font-size="7.5" font-weight="700" letter-spacing="1">WEB FINGERPRINT</text>
+                <circle class="m-cyan" cx="226" cy="58" r="1.5" opacity=".7"/>
+                <circle class="m-purple" cx="234" cy="58" r="1.5" opacity=".7"/>
+                <circle class="m-green" cx="242" cy="58" r="1.5" opacity=".7"/>
+
+                <path class="m-stroke-cyan" d="M260 132 Q260 68 298 68 Q336 68 336 132" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+                <path class="m-stroke-cyan" d="M270 138 Q270 80 298 80 Q326 80 326 138" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                <path class="m-stroke-cyan" d="M280 144 Q280 92 298 92 Q316 92 316 144" stroke-width="2" stroke-linecap="round" opacity=".78"/>
+                <path class="m-stroke-purple" d="M290 151 Q290 106 298 106 Q306 106 306 151" stroke-width="2" stroke-linecap="round"/>
+                <text class="m-soft" x="298" y="174" font-size="8.5" text-anchor="middle">per-container seed</text>
+                <text class="m-muted" x="298" y="188" font-size="7.5" text-anchor="middle">canvas · audio · WebGL</text>
+                <text class="m-muted" x="298" y="202" font-size="7.5" text-anchor="middle">WKWebView only</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Identity</p>
+            <h3>Per-container device identity &amp; web fingerprint</h3>
+            <p>
+              Each container can answer the device questions an app asks differently: model and
+              marketing name, iOS version, serial number, IMEI/MEID, Wi-Fi MAC (en0), screen size and
+              scale, memory, locale, timezone, carrier and IDFV. New containers start with a
+              generated, internally consistent identity; a container with none of its own follows
+              its profile. Optional per-container web noise makes canvas pixels, audio samples and
+              WebGL readPixels deterministic within a container and different between containers,
+              and the in-app user agent's OS token follows the spoofed version.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              Userspace only: the modem, the network, Apple's servers, the real Settings app and
+              processes outside the selected app still see the real values. IMEI/MEID are
+              app-visible answers, not equipment-identity changes. Web noise is off by default,
+              applies to WKWebView (not Safari), leaves WebGL vendor/renderer strings truthful,
+              does not defeat GPU-timing fingerprints, and can affect captchas, payments or
+              integrity checks. It does not hide a jailbreak.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-keychain-title">
+                <title id="art-keychain-title">A shield and a key for the per-container keychain namespace, with two container lock cards.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+
+                <circle class="m-stroke-purple" cx="58" cy="104" r="17" stroke-width="4"/>
+                <path class="m-stroke-purple" d="M75 104 H118 M104 104 v12 M113 104 v12" stroke-width="4" stroke-linecap="round"/>
+                <text class="m-muted" x="58" y="146" font-size="7.5" text-anchor="middle">SecItem*</text>
+
+                <path d="M200 22 L268 46 V108 C268 154 238 188 200 204 C162 188 132 154 132 108 V46 Z" fill="#0e182b" stroke="rgba(34,211,238,.55)" stroke-width="1.5"/>
+                <path d="M200 36 L254 55 V108 C254 144 230 172 200 186 C170 172 146 144 146 108 V55 Z" fill="rgba(34,211,238,.055)" stroke="rgba(34,211,238,.25)"/>
+                <circle class="m-cyan" cx="200" cy="104" r="13"/>
+                <rect class="m-cyan" x="194" y="110" width="12" height="30" rx="6"/>
+
+                <rect class="m-panel" x="276" y="66" width="110" height="42" rx="9"/>
+                <text class="m-text" x="288" y="84" font-size="8.5" font-weight="700">Container A</text>
+                <text class="m-muted" x="288" y="97" font-size="7.5">login</text>
+                <rect class="m-line-cyan" x="360" y="85" width="12" height="10" rx="2"/>
+                <path class="m-line-cyan" d="M363 85 v-4 a3 3 0 0 1 6 0 v4"/>
+
+                <rect class="m-panel" x="276" y="118" width="110" height="42" rx="9"/>
+                <text class="m-text" x="288" y="136" font-size="8.5" font-weight="700">Container B</text>
+                <text class="m-muted" x="288" y="149" font-size="7.5">login</text>
+                <rect class="m-line-cyan" x="360" y="137" width="12" height="10" rx="2"/>
+                <path class="m-line-cyan" d="M363 137 v-4 a3 3 0 0 1 6 0 v4"/>
+
+                <line class="m-line-cyan" x1="268" y1="88" x2="276" y2="88" opacity=".4"/>
+                <line class="m-line-cyan" x1="268" y1="139" x2="276" y2="139" opacity=".4"/>
+                <text class="m-muted" x="200" y="228" font-size="8" text-anchor="middle">one namespace per live container</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Logins</p>
+            <h3>Keychain &amp; login isolation</h3>
+            <p>
+              With Container protection on for a container, the Security framework's SecItem*
+              entry points rewrite the attributes that identify a keychain item, so items written
+              in one container are invisible in another. The base container keeps the app's
+              original un-namespaced items, and a fresh container reads nothing from them. On iOS
+              18 the hooks install a few seconds after the app starts, so the base container's
+              items are moved into its namespace while another container is live and moved back
+              when the base is live again.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              Container protection is the keychain gate only: identity, proxy, location, web,
+              push, iCloud and DeviceCheck each have their own switch on the container. The
+              namespace follows the container ID, not the app, so two apps sharing one container
+              share it. Code that bypasses SecItem* is not separated, and system or SpringBoard
+              processes are not touched.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-network-title">
+                <title id="art-network-title">A globe with a location pin beside a per-container proxy and location settings card.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+
+                <circle cx="88" cy="112" r="58" fill="rgba(34,211,238,.055)" stroke="#22D3EE" stroke-width="1.2"/>
+                <ellipse class="m-line-cyan" cx="88" cy="112" rx="22" ry="58" opacity=".45"/>
+                <ellipse class="m-line-cyan" cx="88" cy="112" rx="39" ry="58" opacity=".3"/>
+                <line class="m-line-cyan" x1="30" y1="112" x2="146" y2="112" opacity=".35"/>
+                <path class="m-line-cyan" d="M38 86 Q88 96 138 86" opacity=".35"/>
+                <path class="m-line-cyan" d="M38 138 Q88 128 138 138" opacity=".35"/>
+
+                <path d="M112 56 C99 56 89 66 89 79 C89 96 112 117 112 117 C112 117 135 96 135 79 C135 66 125 56 112 56 Z" fill="#A855F7"/>
+                <circle cx="112" cy="78" r="7" fill="#050913"/>
+
+                <rect class="m-panel" x="206" y="40" width="176" height="160" rx="12"/>
+                <text class="m-text" x="220" y="60" font-size="10" font-weight="700">Per-container network</text>
+                <text class="m-muted" x="220" y="84" font-size="7.5" font-weight="700" letter-spacing="1">PROXY</text>
+                <text class="m-soft" x="220" y="98" font-size="8.5">HTTP · HTTPS · SOCKS5</text>
+                <line class="m-line" x1="220" y1="108" x2="368" y2="108"/>
+                <text class="m-muted" x="220" y="128" font-size="7.5" font-weight="700" letter-spacing="1">LOCATION</text>
+                <text class="m-soft" x="220" y="142" font-size="8.5">pinned coordinates</text>
+                <line class="m-line" x1="220" y1="152" x2="368" y2="152"/>
+                <text class="m-muted" x="220" y="170" font-size="7.5">URLSession: default, ephemeral, background</text>
+                <text class="m-muted" x="220" y="184" font-size="7.5">CLLocation: inside this app only</text>
+
+                <text class="m-muted" x="200" y="228" font-size="8" text-anchor="middle">A proxy is not a VPN; a pin is not GPS.</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Network</p>
+            <h3>Per-container proxy &amp; location</h3>
+            <p>
+              Each container can carry its own HTTP, HTTPS or SOCKS5 proxy, with optional
+              credentials, applied to the app's default, ephemeral and background
+              NSURLSession configurations. Each can also pin its own CLLocation coordinates
+              behind an enable switch, with a map picker, place search and manual entry in the
+              companion app. A container's proxy and location replace the profile's; a container
+              that carries neither follows its profile.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              A proxy is not a VPN: code that opens raw sockets or uses another network stack can
+              bypass it. Location rewrites CLLocation answers inside the selected app only; it is
+              not GPS hardware and does not change system location or other apps. When no accuracy
+              is set, reported accuracy falls back to fixed constants (5 m horizontal, 8 m
+              vertical); the coordinate is the feature.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-isolation-title">
+                <title id="art-isolation-title">Three cards: iCloud unavailable, push registration blocked, and DeviceCheck unsupported in the app's view.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+
+                <rect class="m-panel" x="14" y="28" width="112" height="172" rx="11"/>
+                <circle cx="54" cy="98" r="14" fill="rgba(34,211,238,.16)"/>
+                <circle cx="70" cy="86" r="18" fill="rgba(34,211,238,.16)"/>
+                <circle cx="88" cy="98" r="13" fill="rgba(34,211,238,.16)"/>
+                <rect x="54" y="86" width="34" height="26" rx="13" fill="rgba(34,211,238,.16)"/>
+                <line class="m-line-red" x1="34" y1="126" x2="106" y2="62" stroke-width="2.5"/>
+                <text class="m-text" x="70" y="150" font-size="11" font-weight="700" text-anchor="middle">iCloud</text>
+                <text class="m-soft" x="70" y="164" font-size="8" text-anchor="middle">unavailable</text>
+                <text class="m-muted" x="70" y="178" font-size="7.5" text-anchor="middle">CloudKit: no account</text>
+
+                <rect class="m-panel" x="144" y="28" width="112" height="172" rx="11"/>
+                <circle class="m-stroke-purple" cx="200" cy="57" r="5"/>
+                <path d="M200 62 C183 62 170 75 170 92 V108 L161 121 H239 L230 108 V92 C230 75 217 62 200 62 Z" fill="rgba(168,85,247,.14)" stroke="#A855F7" stroke-width="1"/>
+                <circle class="m-purple" cx="200" cy="130" r="5"/>
+                <line class="m-line-red" x1="168" y1="140" x2="232" y2="58" stroke-width="2.5"/>
+                <text class="m-text" x="200" y="150" font-size="11" font-weight="700" text-anchor="middle">Push</text>
+                <text class="m-soft" x="200" y="164" font-size="8" text-anchor="middle">no APNs token</text>
+                <text class="m-muted" x="200" y="178" font-size="7.5" text-anchor="middle">opt-in</text>
+
+                <rect class="m-panel" x="274" y="28" width="112" height="172" rx="11"/>
+                <path d="M330 58 L360 70 V98 C360 122 346 138 330 146 C314 138 300 122 300 98 V70 Z" fill="rgba(34,211,238,.08)" stroke="#22D3EE" stroke-width="1"/>
+                <text class="m-soft" x="330" y="104" font-size="9" font-weight="700" text-anchor="middle">2 bits</text>
+                <text class="m-muted" x="330" y="118" font-size="7" text-anchor="middle">held by Apple</text>
+                <text class="m-text" x="330" y="150" font-size="10.5" font-weight="700" text-anchor="middle">DeviceCheck</text>
+                <text class="m-soft" x="330" y="164" font-size="8" text-anchor="middle">unsupported</text>
+                <text class="m-muted" x="330" y="178" font-size="7.5" text-anchor="middle">bits unchanged</text>
+
+                <text class="m-muted" x="200" y="226" font-size="8" text-anchor="middle">Apple ID, receipt and DeviceCheck bits stay device facts.</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Boundaries</p>
+            <h3>iCloud, DeviceCheck &amp; push isolation</h3>
+            <p>
+              New containers default to presenting iCloud as unavailable — no ubiquity identity
+              token or ubiquity container URL, and CloudKit reports no account — so the app behaves
+              as iCloud-less and its iCloud-backed state stays with that container locally. They
+              also default to DeviceCheck reporting unsupported, so the device's shared DeviceCheck
+              token is not handed to the app. Push registration can be suppressed per container, so
+              no APNs token is requested and two containers cannot be joined by the same token.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              The Apple ID, iCloud Keychain, App Store receipt and server-side iCloud data are
+              device facts and are not changed. DeviceCheck's two bits are held by Apple and are
+              not modified. Push suppression is opt-in; local notifications and the permission
+              prompt are untouched, and no fake token is issued. iCloud/DeviceCheck isolation is on
+              by default for new containers; older containers may have them off.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-chooser-title">
+                <title id="art-chooser-title">An action sheet over an app launch asking which container to use, with Keep current, Add new container and Delete container actions.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+                <rect class="m-panel" x="100" y="6" width="200" height="228" rx="28"/>
+                <rect class="m-bg" x="110" y="18" width="180" height="204" rx="18"/>
+                <text class="m-muted" x="122" y="40" font-size="9" font-weight="700">Instagram</text>
+
+                <rect x="114" y="50" width="172" height="166" rx="12" fill="#0e182b" stroke="rgba(34,211,238,.55)"/>
+                <text class="m-text" x="200" y="72" font-size="11" font-weight="700" text-anchor="middle">Which container?</text>
+                <text class="m-muted" x="200" y="86" font-size="7" text-anchor="middle">com.burbn.instagram</text>
+
+                <text class="m-text" x="128" y="104" font-size="8.5">Container 1 (live)</text>
+                <text class="m-text" x="128" y="124" font-size="8.5">Container 2</text>
+                <line class="m-line" x1="126" y1="134" x2="274" y2="134"/>
+                <text class="m-soft" x="128" y="152" font-size="8.5">Keep current</text>
+                <text class="m-cyan" x="128" y="172" font-size="8.5">Add new container…</text>
+                <text class="m-red" x="128" y="192" font-size="8.5">Delete container…</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Launch</p>
+            <h3>The launch chooser</h3>
+            <p>
+              Turn on Ask which container for an app and it asks before its UI appears which
+              container to use. The chooser offers each container, Keep current, Add new
+              container… and Delete container…; a different choice hands the switch to the
+              Chameleon app and reopens the app on that container. A container added from the
+              chooser starts empty, with a fresh generated identity, no proxy and no location.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              It only appears for an app with at least two containers and when the switch is on;
+              an app already running is not asked. The choice needs the companion app installed
+              because only binaries inside its bundle may ask the daemon to mutate. It is opt-in
+              and off by default.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-family-title">
+                <title id="art-family-title">Google and Meta app families sharing container number 2, with the linked container in the middle.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+
+                <rect class="m-panel" x="12" y="28" width="170" height="180" rx="12"/>
+                <text class="m-text" x="26" y="50" font-size="12" font-weight="700">Google</text>
+                <rect class="m-panel-hi" x="24" y="60" width="146" height="34" rx="8"/>
+                <text class="m-text" x="36" y="76" font-size="8.5" font-weight="700">Gmail</text>
+                <text class="m-muted" x="36" y="88" font-size="7">Container 2</text>
+                <circle cx="152" cy="77" r="9" fill="rgba(34,211,238,.14)" stroke="rgba(34,211,238,.45)"/>
+                <text class="m-cyan" x="152" y="80" font-size="8.5" font-weight="700" text-anchor="middle">2</text>
+
+                <rect class="m-panel" x="24" y="100" width="146" height="34" rx="8"/>
+                <text class="m-text" x="36" y="116" font-size="8.5" font-weight="700">YouTube</text>
+                <text class="m-muted" x="36" y="128" font-size="7">Container 2</text>
+                <circle cx="152" cy="117" r="9" fill="rgba(34,211,238,.14)" stroke="rgba(34,211,238,.45)"/>
+                <text class="m-cyan" x="152" y="120" font-size="8.5" font-weight="700" text-anchor="middle">2</text>
+
+                <rect class="m-panel" x="24" y="140" width="146" height="34" rx="8"/>
+                <text class="m-text" x="36" y="156" font-size="8.5" font-weight="700">Drive</text>
+                <text class="m-muted" x="36" y="168" font-size="7">Container 2</text>
+                <circle cx="152" cy="157" r="9" fill="rgba(34,211,238,.14)" stroke="rgba(34,211,238,.45)"/>
+                <text class="m-cyan" x="152" y="160" font-size="8.5" font-weight="700" text-anchor="middle">2</text>
+
+                <rect class="m-panel" x="218" y="28" width="170" height="180" rx="12"/>
+                <text class="m-text" x="232" y="50" font-size="12" font-weight="700">Meta</text>
+                <rect class="m-panel-purple" x="230" y="60" width="146" height="34" rx="8"/>
+                <text class="m-text" x="242" y="76" font-size="8.5" font-weight="700">Facebook</text>
+                <text class="m-muted" x="242" y="88" font-size="7">Container 2</text>
+                <circle cx="358" cy="77" r="9" fill="rgba(168,85,247,.14)" stroke="rgba(168,85,247,.45)"/>
+                <text class="m-purple" x="358" y="80" font-size="8.5" font-weight="700" text-anchor="middle">2</text>
+
+                <rect class="m-panel" x="230" y="100" width="146" height="34" rx="8"/>
+                <text class="m-text" x="242" y="116" font-size="8.5" font-weight="700">Instagram</text>
+                <text class="m-muted" x="242" y="128" font-size="7">Container 2</text>
+                <circle cx="358" cy="117" r="9" fill="rgba(168,85,247,.14)" stroke="rgba(168,85,247,.45)"/>
+                <text class="m-purple" x="358" y="120" font-size="8.5" font-weight="700" text-anchor="middle">2</text>
+
+                <rect class="m-panel" x="230" y="140" width="146" height="34" rx="8"/>
+                <text class="m-text" x="242" y="156" font-size="8.5" font-weight="700">Threads</text>
+                <text class="m-muted" x="242" y="168" font-size="7">Container 2</text>
+                <circle cx="358" cy="157" r="9" fill="rgba(168,85,247,.14)" stroke="rgba(168,85,247,.45)"/>
+                <text class="m-purple" x="358" y="160" font-size="8.5" font-weight="700" text-anchor="middle">2</text>
+
+                <circle cx="200" cy="118" r="18" fill="#0e182b" stroke="#A855F7" stroke-width="1.2"/>
+                <text class="m-purple" x="200" y="124" font-size="14" font-weight="700" text-anchor="middle">2</text>
+                <line class="m-dash" x1="200" y1="46" x2="200" y2="98"/>
+                <line class="m-dash" x1="200" y1="138" x2="200" y2="190"/>
+
+                <text class="m-muted" x="200" y="228" font-size="8" text-anchor="middle">switched one after another, not atomically</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Families</p>
+            <h3>Linked family containers</h3>
+            <p>
+              With Link family apps on, containers share a number across the managed Google family
+              (Gmail, YouTube, …) and Meta family (Facebook, Messenger, Instagram, Threads, …).
+              Creating Container 2 for Gmail also creates Container 2 for the other managed Google
+              apps, and switching one switches the set. The set-wide switch is sequential through
+              the daemon, so one failure stops the rest and the message names the app.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              Only the Google and Meta families recognised by bundle prefix, and only apps already
+              managed in Chameleon. A linked container is not a different Apple ID or iCloud
+              account. The apps are switched one after another, not atomically.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-art">
+              <svg class="mock" viewBox="0 0 400 240" role="img" aria-labelledby="art-panel-title">
+                <title id="art-panel-title">A Settings self-check screen with five PASS rows and a Run self-check button.</title>
+                <rect class="m-bg" x="0" y="0" width="400" height="240" rx="14"/>
+                <rect class="m-panel" x="30" y="14" width="340" height="212" rx="14"/>
+                <text class="m-text" x="50" y="42" font-size="13" font-weight="700">Self-check</text>
+                <text class="m-muted" x="50" y="58" font-size="8">Settings → Chameleon</text>
+                <rect x="300" y="27" width="52" height="18" rx="9" fill="rgba(52,211,153,.13)" stroke="rgba(52,211,153,.45)"/>
+                <text class="m-green" x="326" y="39" font-size="7" font-weight="700" text-anchor="middle">5 / 5 PASS</text>
+
+                <circle class="m-green" cx="58" cy="77" r="4"/>
+                <text class="m-soft" x="72" y="80" font-size="9">Licence</text>
+                <text class="m-green" x="352" y="80" font-size="7.5" text-anchor="end">PASS</text>
+                <circle class="m-green" cx="58" cy="99" r="4"/>
+                <text class="m-soft" x="72" y="102" font-size="9">Daemon</text>
+                <text class="m-green" x="352" y="102" font-size="7.5" text-anchor="end">PASS</text>
+                <circle class="m-green" cx="58" cy="121" r="4"/>
+                <text class="m-soft" x="72" y="124" font-size="9">State → apps</text>
+                <text class="m-green" x="352" y="124" font-size="7.5" text-anchor="end">PASS</text>
+                <circle class="m-green" cx="58" cy="143" r="4"/>
+                <text class="m-soft" x="72" y="146" font-size="9">Switches in flight</text>
+                <text class="m-green" x="352" y="146" font-size="7.5" text-anchor="end">PASS</text>
+                <circle class="m-green" cx="58" cy="165" r="4"/>
+                <text class="m-soft" x="72" y="168" font-size="9">Live containers</text>
+                <text class="m-green" x="352" y="168" font-size="7.5" text-anchor="end">PASS</text>
+
+                <rect class="m-cyan" x="50" y="190" width="112" height="24" rx="7"/>
+                <text class="m-dark" x="106" y="206" font-size="8" font-weight="700" text-anchor="middle">Run self-check</text>
+                <text class="m-muted" x="176" y="206" font-size="7">Downloads/chameleon-self-check.txt</text>
+              </svg>
+            </div>
+            <p class="feature-kicker">Control room</p>
+            <h3>Settings panel &amp; self-check</h3>
+            <p>
+              The Settings panel is a client of the daemon: it reports connection, version, live
+              and base containers, the state the apps receive, storage and tombstones, and more.
+              Self-check is one tap over the licence, the daemon, state publication to the apps,
+              the profile store, switches in flight, blocked applications and a live container for
+              every enrollment; it shows PASS/FAIL and writes a report to
+              Downloads/chameleon-self-check.txt. Mutations stay in the companion app, because the
+              daemon only admits them from an executable inside the Chameleon application bundle.
+            </p>
+            <p class="caveat">
+              <span class="caveat-label">Good to know</span>
+              Self-check verifies what the daemon reports and publishes; it cannot confirm that an
+              application actually honoured the state. The Settings panel can read, prepare SSH
+              access and run the self-check, but it is not where you switch a container or edit an
+              identity, proxy or location.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS ---------------------------------------------------------- -->
+    <section class="section" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The companion app</p>
+          <h2 id="app-title">The screens behind the switches.</h2>
+          <p class="section-lede">
+            Container management lives in the companion app: the overview of the live container
+            with its proxy and location switches, the container's own settings, the identity editor
+            and its device presets, and the device facts read from the phone itself. Captured from
+            1.9.81 on the test device (iPhone 8, iOS 15.8).
+          </p>
+          <p class="section-note">
+            The serial, UDID and ECID on the Settings screen are hidden here; the values on the
+            Device Identity screen are the mock answers the application is given, not the phone's
+            own.
+          </p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <a class="shot-frame" href="assets/app/overview.jpg" aria-label="Overview, larger">
+              <img src="assets/app/overview.jpg" width="720" height="1561" alt="Chameleon's Overview screen: the live container, Container 21 of Facebook, marked Running; the proxy and location switches on; the Your apps strip with Bolt, Google Drive, Facebook and an add tile; and the four tabs Overview, Apps, Containers, Settings.">
+            </a>
+            <figcaption><strong>Overview</strong> The live container, the proxy and location switches, the enrolled apps and the four-tab bar.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-frame" href="assets/app/container-settings.jpg" aria-label="Container settings, larger">
+              <img src="assets/app/container-settings.jpg" width="720" height="1561" alt="The Container Settings screen for Container 3: the container id, the effective root path under the application's Library/Chameleon/Containers, a proxy configuration that is not configured and off, a location picker that is not configured and off, the device identity iPhone XS, and a Runtime hooks row in amber saying the runtime never ran in this process.">
+            </a>
+            <figcaption><strong>Container settings</strong> Runtime for Container 3: proxy and location, the device identity it answers with, and the runtime hooks state. The effective root shows the payload the application is using.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-frame" href="assets/app/device-identity.jpg" aria-label="Device identity, larger">
+              <img src="assets/app/device-identity.jpg" width="720" height="1561" alt="The Device Identity screen: IDFV seed, serial number, IMEI, MEID, Wi-Fi MAC and carrier fields of the mock hardware set (carrier TIM, MCC 222, MNC 01, ISO country it), with a note that these values are returned to the selected application.">
+            </a>
+            <figcaption><strong>Device identity</strong> A coherent mock hardware set - serial, IMEI, MEID, Wi-Fi MAC, carrier - answered to the selected application, never the real values.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-frame" href="assets/app/device-preset.jpg" aria-label="Device preset, larger">
+              <img src="assets/app/device-preset.jpg" width="720" height="1561" alt="A preset picker listing iPhone models from iPhone 12 mini to iPhone SE (3rd generation), explained as applying a coherent hardware set while regional and identifier fields stay unchanged.">
+            </a>
+            <figcaption><strong>Device preset</strong> Pick a coherent hardware set; regional and identifier fields are left alone.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-frame" href="assets/app/device-info.jpg" aria-label="Device information, larger">
+              <img src="assets/app/device-info.jpg" width="720" height="1561" alt="The Settings screen's device information: product type iPhone9,3, model number, regulatory model A1778, region code, device colour, product version 15.8 and build version 19H370, read from the device itself and never written to a profile or backup. The serial, UDID and ECID values are hidden on this page.">
+            </a>
+            <figcaption><strong>Device information</strong> Facts read from the device itself and never written to a profile or backup. (Serial, UDID and ECID are hidden on this page.)</figcaption>
+          </figure>        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Install once. Keep each login separate.</h2>
+          <p class="section-lede">
+            The sequence is deliberately boring: the daemon owns the move, the app chooses the
+            container, and the target app starts afterwards.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <h3>Install the package</h3>
+            <p>
+              Add the source in Sileo or Zebra, or download the .deb and open it in Sileo or
+              Filza. The package installs the tweak, the root daemon, the companion app and the
+              Settings panel.
+            </p>
+          </li>
+          <li class="step">
+            <h3>Enroll the app, then create containers</h3>
+            <p>
+              Pick an app and create a container. Enrollment records the base container and moves
+              nothing; a new container starts empty with its own generated identity and its own
+              iCloud/DeviceCheck options. Add, rename or delete containers from the companion app
+              or the launch chooser.
+            </p>
+          </li>
+          <li class="step">
+            <h3>Switch</h3>
+            <p>
+              Choose the container you want. The daemon stops the app, parks the live data, installs
+              the target's data, journals and verifies every move, then commits. If it cannot tell
+              what is real, it stops and marks the app for recovery instead of guessing.
+            </p>
+          </li>
+          <li class="step">
+            <h3>Launch</h3>
+            <p>
+              Open the app. It reads the daemon's published state, resolves the live container and
+              applies that container's keychain namespace, identity, proxy, location and isolation
+              options. With Ask which container on, the chooser comes first.
+            </p>
+          </li>
+        </ol>
+
+        <p class="how-note">
+          Switching is two-step by design: nothing moves while the target app is running, because
+          its open file descriptors would keep writing into a directory being moved away. If a
+          switch is interrupted, the launch gate refuses to start the app until the state is
+          inspected or reconciled.
+        </p>
+      </div>
+    </section>
+
+    <!-- INSTALL --------------------------------------------------------------- -->
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Install</p>
+          <h2 id="install-title">Two ways in.</h2>
+          <p class="section-lede">
+            Direct download, or the static Sileo/Zebra source. Both install the same package:
+            <code>com.flipanybag7.chameleon</code>.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="panel-card">
+            <h3>Direct .deb</h3>
+            <p>
+              Download the package on the device and open it in Sileo or Filza. Sileo resolves the
+              two declared dependencies, <code>ellekit | mobilesubstrate</code> and
+              <code>preferenceloader</code>.
+            </p>
+            <a class="btn btn-primary" href="repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb" download>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Download latest .deb
+            </a>
+            <ol class="install-list">
+              <li>Tap <strong>Download latest .deb</strong> and let Safari save it.</li>
+              <li>Open <strong>Files → Downloads</strong> (or Filza) and tap the .deb.</li>
+              <li>Choose Sileo, confirm, and install. The repo entry below gives you future updates.</li>
+            </ol>
+            <p class="section-note">
+              The button is a stable link to
+              <code>repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb</code>. The repo
+              index points at the versioned file.
+            </p>
+          </article>
+
+          <article class="panel-card">
+            <h3>Sileo / Zebra repo</h3>
+            <p>
+              The source is static: <code>Packages</code> and <code>Release</code> are plain text
+              files. Add this URL in Sileo or Zebra:
+            </p>
+            <!-- REPLACE: the deployed site origin. The same URL is written into
+                 repo/Packages as Depiction/Homepage and appears in repo/index.html. -->
+            <code class="code-block">https://YOUR-SITE.vercel.app/repo/</code>
+            <ol class="install-list">
+              <li><strong>Sileo:</strong> Sources → + → paste the URL → Add Source.</li>
+              <li><strong>Zebra:</strong> Sources → + → paste the URL → Add.</li>
+              <li>Refresh, find <strong>Chameleon</strong>, and install. Future packages appear as
+                updates in the same repo.</li>
+            </ol>
+            <a class="btn btn-secondary" href="repo/">Open the Sileo repo page</a>
+            <p class="section-note">
+              Prefer a one-tap route? The repo page has an <strong>Add to Sileo</strong> link, the
+              package card, and the raw <code>Packages</code> and <code>Release</code> files.
+            </p>
+          </article>
+        </div>
+
+        <div class="panel-card requirements">
+          <h3>Requirements &amp; limits</h3>
+          <ul class="check-list">
+            <li><strong>A rootless jailbreak.</strong> There is no non-jailbroken or sandboxed mode; the daemon needs to open another app's data container.</li>
+            <li><strong>iOS 15–18, arm64.</strong> The package declares <code>firmware (&gt;= 15.0)</code> and installs under <code>/var/jb</code>. Published device evidence is iPhone9,3 (iPhone 7), iOS 15.8, Dopamine rootless. Rootless palera1n is plausible but untested; iOS 16 and newer are unexercised; nothing above iOS 18 is claimed.</li>
+            <li><strong>Dependencies:</strong> <code>ellekit | mobilesubstrate</code> for injection and <code>preferenceloader</code> for the Settings panel.</li>
+            <li><strong>A per-device licence</strong> is required for container changes. Read-only status stays open. The device code and licence import are in Settings → License.</li>
+            <li><strong>Package:</strong> <code>com.flipanybag7.chameleon</code> · <code>iphoneos-arm64</code> · this page describes 1.9.81.</li>
+          </ul>
+          <p class="warning">
+            <strong>Back up before you enroll.</strong> Chameleon moves app data. Back up the app's
+            container with Filza — the live folder and anything already parked — before you enroll
+            it. Chameleon cannot restore an off-device backup into a container, and the app's
+            export/import carries profiles and settings, not container payloads.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE -------------------------------------------------------------- -->
+    <section class="section section-alt" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Reality check</p>
+          <h2 id="status-title">Where the evidence stands.</h2>
+          <p class="section-lede">
+            This project documents what it has and has not proved. The short version: one app,
+            one device and one jailbreak carry the strongest container evidence. Everything else
+            is labelled accordingly.
+          </p>
+        </div>
+
+        <div class="status-grid">
+          <article class="panel-card status-card verified">
+            <h3>Verified on device</h3>
+            <ul class="status-list">
+              <li>Container switching and enrollment on one app (<code>com.facebook.Facebook</code>) and one device (iPhone9,3, iOS 15.8, Dopamine rootless).</li>
+              <li>Enrollment moved nothing: 4,794 of 4,794 entries unchanged.</li>
+              <li>A switch parked five entries, each journaled and verified; a round trip returned the app's home byte-identical, with 4,792 of 4,793 entries matching by inode and zero attribute mismatches.</li>
+              <li>The launch gate, the recovery/reconcile operation, the daemon's XPC surface and its state publication were exercised in the same round.</li>
+            </ul>
+            <p class="section-note">
+              That is one app, one device. It is not a safety guarantee, and the project has
+              damaged a container before.
+            </p>
+          </article>
+
+          <article class="panel-card status-card partial">
+            <h3>Implemented, not yet in the published device evidence</h3>
+            <ul class="status-list">
+              <li>Per-container identity, proxy and location.</li>
+              <li>Keychain/login namespacing and Container protection.</li>
+              <li>Web fingerprint noise and push suppression.</li>
+              <li>iCloud and DeviceCheck isolation.</li>
+              <li>The launch chooser and its add/delete actions.</li>
+              <li>Linked Google/Meta families.</li>
+              <li>Container deletion, tombstones and garbage collection.</li>
+              <li>Store hygiene, the device report, and the Settings panel screens inside Settings.</li>
+            </ul>
+            <p class="section-note">
+              Some of the decision logic is executed by host tests. That is not the same as a
+              device round.
+            </p>
+          </article>
+
+          <article class="panel-card status-card not">
+            <h3>Not supported or not claimed</h3>
+            <ul class="status-list">
+              <li>No jailbreak-detection bypass: Chameleon does not hide itself or the jailbreak.</li>
+              <li>No hardware serial, IMEI or MEID change: IMEI/MEID are userspace answers to the app; the modem and network keep the real equipment identity.</li>
+              <li>Not a different phone to Apple: Apple ID, iCloud account, App Store receipt and DeviceCheck's two bits are device facts.</li>
+              <li>No Crane-container import or 1.7.x-payload adoption, and no off-device backup restore.</li>
+              <li>Not a full clone of an app: system processes and state another process owns are outside the layer.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="section-note">
+          Version 1.9.81. The published evidence base is the project's claims audit, whose newest
+          addendum covers 1.9.23; features added after that are treated as unverified here until a
+          device round is recorded.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ ------------------------------------------------------------------- -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">The short answers, including the inconvenient ones.</h2>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary>Does it need a jailbreak?</summary>
+            <p>
+              Yes. Chameleon is a rootless jailbreak tweak for arm64 iOS 15–18; there is no
+              non-jailbroken build. The tested environment is iOS 15.8 on an iPhone9,3 under
+              Dopamine. A rootless palera1n setup is plausible but is not what the device evidence
+              covers, and iOS 16 and newer are unexercised.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is it safe for my app data?</summary>
+            <p>
+              No one can honestly promise that. The evidence-backed behaviours are narrower:
+              enrollment moves nothing; only a parked or empty payload can be installed; every
+              top-level move is journaled and verified; a failure aborts and restores; and an
+              ambiguous state stops and refuses instead of guessing. The project has destroyed a
+              container before, so back up an app's container with Filza before enrolling it. The
+              device evidence is one app on one device.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I switch while the app is running?</summary>
+            <p>
+              You can ask. The daemon terminates the app's processes, waits, and refuses if any
+              process remains; it re-checks immediately before the first move and at every phase
+              boundary. Switching is intentionally two-step: choose a container, then launch. With
+              Ask which container on, the chooser appears at launch.
+            </p>
+          </details>
+
+          <details>
+            <summary>Are logins really separate?</summary>
+            <p>
+              With Container protection on, each container gets its own keychain namespace: the
+              SecItem* attributes carry the container's suffix, so a login written in container A
+              is not visible in B, and the base container keeps the app's original items. The
+              namespace follows the container ID rather than the app, so two apps sharing a
+              container share it. Code that bypasses SecItem* is not separated, and on iOS 18 the
+              hooks install a few seconds after launch. Container protection is only the keychain
+              gate; the other hooks have their own switches.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does per-container identity make me a different phone?</summary>
+            <p>
+              No. It changes what the selected app's process sees through the hooked APIs: model,
+              iOS version, serial, IMEI/MEID, Wi-Fi MAC (en0), screen, memory, locale, timezone, carrier
+              and IDFV. The modem and the network still report the real equipment identity, Apple's
+              servers and the real Settings app see the real device, and the identity is not
+              hardware. IMEI/MEID are userspace answers only. This is not a different phone to
+              Apple.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does it change iCloud, DeviceCheck, push or my Apple ID?</summary>
+            <p>
+              No. All containers run under the same signed-in Apple ID, iCloud account and App Store
+              receipt, and DeviceCheck's two bits are held by Apple. Per-container iCloud and
+              DeviceCheck isolation only changes what the app is told locally (iCloud unavailable,
+              CloudKit no account, DeviceCheck unsupported), and push suppression stops
+              registration so no APNs token is requested. Server-side iCloud data and DeviceCheck's
+              bits are untouched.
+            </p>
+          </details>
+
+          <details>
+            <summary>How do I get my data back — and can I import Crane containers?</summary>
+            <p>
+              Switch back to the original container; its data is parked there as data. An app
+              blocked by a doubtful state can be inspected with the shell client's
+              <code>status</code> and <code>reconcile</code> operations; reconcile refuses when it
+              cannot verify the state and is not a "clear error" button. A deleted container is
+              renamed into a tombstone that garbage collection will not remove for seven days.
+              Restoring an off-device backup into a container is not supported, and there is no
+              Crane import or 1.7.x-payload adoption path. Back up with Filza before enrolling.
+            </p>
+          </details>
+
+          <details>
+            <summary>Which devices and iOS versions are covered?</summary>
+            <p>
+              The package is <code>iphoneos-arm64</code> only, for rootless iOS 15–18, with
+              <code>firmware (&gt;= 15.0)</code>, <code>ellekit | mobilesubstrate</code> and
+              <code>preferenceloader</code>. Published device evidence: iPhone9,3 (iPhone 7), iOS
+              15.8, Dopamine. Newer versions and other devices are untested; treat them as unknown.
+            </p>
+          </details>
+
+          <details>
+            <summary>What does self-check do, and can I change things from Settings?</summary>
+            <p>
+              Self-check checks the licence, the daemon, publication of the state to apps, switches
+              in flight, blocked applications and the live container for every enrollment; it
+              reports PASS/FAIL and writes a report to Downloads/chameleon-self-check.txt. The
+              Settings panel reads the daemon's state, prepares SSH access and runs the self-check;
+              changing a container, identity, proxy or location stays in the companion app. It
+              cannot confirm that an app actually honoured the state, only what the daemon reports.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is Chameleon licensed?</summary>
+            <p>
+              Yes. One licence is bound to one device and verified offline. Container changes
+              require a valid licence; read-only status stays open. The device code and the licence
+              import are in Settings → License.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="assets/logo.svg" alt="" width="36" height="36">
+            <span class="brand-name">Chameleon</span>
+          </a>
+          <p>
+            A root daemon and a set of containers for the same app, keeping each login, cache and
+            app-visible identity apart on a rootless iPhone.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h2>What it is not</h2>
+          <ul class="footer-list">
+            <li>Not a jailbreak-detection bypass. Chameleon does not hide itself or the jailbreak.</li>
+            <li>Not a hardware identity tool. IMEI and MEID are app-visible userspace answers; the modem and the network keep the real equipment identity, and no hardware serial is changed.</li>
+            <li>Not a different phone to Apple. Apple ID, iCloud account, App Store receipt and DeviceCheck's two bits stay device facts.</li>
+            <li>Not a Crane-container importer and not an off-device restore.</li>
+            <li>Not a safety guarantee. Back up an app's container before enrolling it.</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Install</h2>
+          <ul class="footer-list">
+            <li><a href="#install">Install the .deb or the repo</a></li>
+            <li><a href="repo/">Sileo/Zebra repo page</a></li>
+            <li><a href="repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb" download>Latest .deb</a></li>
+            <li><a href="#app">The app</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#status">Where the evidence stands</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Package &amp; licence</h2>
+          <ul class="footer-list">
+            <li><strong>Package</strong> <code>com.flipanybag7.chameleon</code></li>
+            <li><strong>Architecture</strong> <code>iphoneos-arm64</code></li>
+            <li><strong>Version</strong> 1.9.81</li>
+          </ul>
+          <p class="footer-licence">
+            Chameleon is licensed per device. One licence file is bound to one device code and
+            checked offline; container changes require a valid licence, while read-only status
+            stays open. The device code and licence import are in Settings → License.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Chameleon. Not affiliated with Apple, Sileo, Zebra, Dopamine, Google or Meta.</p>
+        <p>Static HTML and CSS. No external requests.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

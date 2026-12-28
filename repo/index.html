@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050913">
+  <title>Chameleon repo — Sileo / Zebra source</title>
+  <meta name="description" content="The static Sileo and Zebra source for Chameleon, per-app containers for rootless iOS.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="repo-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">Chameleon</span>
+        <span class="brand-sub">Sileo repo</span>
+      </a>
+      <nav class="site-nav" aria-label="Repo">
+        <a class="nav-link" href="../#features">Features</a>
+        <a class="nav-link" href="../#status">Evidence</a>
+        <a class="nav-cta" href="../">Back to site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="repo-main">
+    <div class="wrap repo-wrap">
+      <div class="repo-hero">
+        <p class="eyebrow">Sileo / Zebra source</p>
+        <h1>Chameleon repo</h1>
+        <p class="lede">
+          A static source for the rootless Chameleon package. Add the URL below in Sileo or
+          Zebra, or download the .deb directly. The package is the same one offered on the main
+          site.
+        </p>
+      </div>
+
+      <article class="panel-card repo-package" aria-labelledby="package-title">
+        <div class="repo-package-head">
+          <h2 id="package-title">Chameleon</h2>
+          <!-- Version text: update this string when ios/control bumps. The Packages and
+               Release files are regenerated from ios/control by scripts/build.sh. -->
+          <span class="repo-version">Version 1.9.81</span>
+        </div>
+        <p>
+          Per-app containers for rootless iOS, switched by a root daemon. Keep separate logins,
+          caches and keychain namespaces for the same app, with per-container device identity,
+          proxy and location, iCloud/DeviceCheck/push isolation, a launch chooser and linked
+          Google/Meta family containers.
+        </p>
+        <dl class="repo-meta">
+          <div>
+            <dt>Package</dt>
+            <dd>com.flipanybag7.chameleon</dd>
+          </div>
+          <div>
+            <dt>Version</dt>
+            <dd>1.9.81</dd>
+          </div>
+          <div>
+            <dt>Architecture</dt>
+            <dd>iphoneos-arm64</dd>
+          </div>
+          <div>
+            <dt>Section</dt>
+            <dd>Tweaks</dd>
+          </div>
+          <div>
+            <dt>Requires</dt>
+            <dd>rootless iOS 15–18 · ellekit | mobilesubstrate · preferenceloader</dd>
+          </div>
+          <div>
+            <dt>Licence</dt>
+            <dd>per-device licence for container changes</dd>
+          </div>
+        </dl>
+        <div class="repo-actions">
+          <a class="btn btn-primary" href="debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb" download>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Download latest .deb
+          </a>
+          <a class="btn btn-secondary" href="../#install">Install instructions</a>
+        </div>
+        <p class="section-note">
+          The download button uses the stable
+          <code>com.flipanybag7.chameleon_latest_iphoneos-arm64.deb</code> name. The package index
+          below points at the versioned file,
+          <code>debs/com.flipanybag7.chameleon_1.9.81_iphoneos-arm64.deb</code>.
+        </p>
+      </article>
+
+      <article class="panel-card repo-install" aria-labelledby="add-title">
+        <h2 id="add-title">Add to Sileo</h2>
+        <p>
+          On the device, tap <strong>Add to Sileo</strong> below, or add this URL manually:
+        </p>
+        <!-- REPLACE: the deployed site origin. The same URL is in the main page's install
+             section and in the Depiction/Homepage fields written by scripts/build.sh. -->
+        <code class="code-block">https://YOUR-SITE.vercel.app/repo/</code>
+        <a class="btn btn-primary" href="sileo://source/https://YOUR-SITE.vercel.app/repo/">
+          Add to Sileo
+        </a>
+        <ol class="repo-steps">
+          <li><strong>Sileo:</strong> Sources → + → paste the URL → Add Source. Then refresh.</li>
+          <li><strong>Zebra:</strong> Sources → + → paste the URL → Add. Then refresh.</li>
+          <li>Find <strong>Chameleon</strong> and install. Updates arrive through the same source.</li>
+        </ol>
+        <p class="section-note">
+          If you are already on this page, you can also open the raw index files:
+          <a href="Packages">Packages</a> · <a href="Release">Release</a>.
+        </p>
+      </article>
+
+      <div class="panel-card repo-install">
+        <h2>Before you install</h2>
+        <ul class="check-list">
+          <li>A rootless jailbreak is required. Published device evidence is iPhone9,3 / iOS 15.8 / Dopamine; iOS 16 and newer are unexercised.</li>
+          <li>A per-device licence is required for container changes; read-only status stays open. The device code and licence import are in Settings → License.</li>
+          <li>Back up the app's container with Filza before enrolling it. Chameleon cannot restore an off-device backup.</li>
+          <li>Chameleon does not hide the jailbreak, change the real equipment identity the network sees, or make the phone a different phone to Apple.</li>
+        </ul>
+        <p class="section-note">
+          The package metadata is in <a href="Packages">Packages</a>; the source metadata is in
+          <a href="Release">Release</a>.
+        </p>
+      </div>
+
+      <p class="repo-links">
+        <a href="../">Chameleon main site</a> ·
+        <a href="../#status">Where the evidence stands</a> ·
+        <a href="../#faq">FAQ</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer repo-footer">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <p>Chameleon · <code>com.flipanybag7.chameleon</code> · <code>iphoneos-arm64</code> · version 1.9.81</p>
+        <p>Not affiliated with Apple, Sileo, Zebra, Dopamine, Google or Meta.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
