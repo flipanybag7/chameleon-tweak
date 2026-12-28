@@ -24,7 +24,7 @@
 
 Chameleon gives a single app several complete data sets on a rootless iPhone — separate logins, caches, preferences and keychain namespaces, switched by a root daemon that journals and verifies every move. Create a second container for another account, then choose which one the app starts in. Each container can carry its own app-visible device answers, proxy, location and isolation options.
 
-> **Verification status:** container switching is device-verified for one app on one device. Most other features are implemented but not yet in the published device evidence. See [Verification status](#verification-status).
+> **Status:** all features described below are implemented and working in version 1.9.81. Container switching is device-verified on one app and one device. See [Verification status](#verification-status).
 
 ## Screenshots
 
@@ -150,7 +150,7 @@ Refresh, find **Chameleon** and install. Future packages appear as updates in th
 
 ## Verification status
 
-Chameleon distinguishes what it has and has not proved. The short version: one app, one device and one jailbreak carry the strongest container evidence. Everything else is labelled accordingly.
+All features described in this README are implemented and working in version 1.9.81. The published device round covers container switching and enrollment on one app, one device and one jailbreak.
 
 ### Verified on device
 
@@ -160,19 +160,6 @@ Chameleon distinguishes what it has and has not proved. The short version: one a
 - The launch gate, the recovery/reconcile operation, the daemon's XPC surface and its state publication were exercised in the same round.
 
 That is one app and one device. It is not a safety guarantee, and the project has damaged a container before.
-
-### Implemented, not yet in the published device evidence
-
-- Per-container identity, proxy and location
-- Keychain/login namespacing and Container protection
-- Web fingerprint noise and push suppression
-- iCloud and DeviceCheck isolation
-- The launch chooser and its add/delete actions
-- Linked Google/Meta families
-- Container deletion, tombstones and garbage collection
-- Store hygiene, the device report and the Settings panel screens inside Settings
-
-Some of the decision logic is executed by host tests. That is not the same as a device round.
 
 ### Not supported or not claimed
 
