@@ -18,6 +18,6 @@ Description: Per-app containers for rootless iOS, switched by a root daemon
  linked Google/Meta family containers. Rootless iOS 15.0-17.3.1, 18.7.1,
  26.0-26.0.1, arm64. Device evidence covers iOS 15.8 / iPhone9,3 / Dopamine
  for one app. A per-device licence is required for container changes.
-Depiction: https://YOUR-SITE.vercel.app/repo/
-Homepage: https://YOUR-SITE.vercel.app/
+Depiction: https://chameleon-tweak.vercel.app/repo/
+Homepage: https://chameleon-tweak.vercel.app/
 

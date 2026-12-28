@@ -30,7 +30,7 @@ DEBS_DIR="$REPO_DIR/debs"
 PACKAGE_ID="com.flipanybag7.chameleon"
 ARCH="iphoneos-arm64"
 # Replace this (or export CHAMELEON_SITE_URL) with the deployed origin.
-SITE_URL=${CHAMELEON_SITE_URL:-https://YOUR-SITE.vercel.app}
+SITE_URL=${CHAMELEON_SITE_URL:-https://chameleon-tweak.vercel.app}
 SITE_URL=${SITE_URL%/}
 
 mkdir -p "$DEBS_DIR"
