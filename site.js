@@ -2,25 +2,6 @@
 (() => {
   document.documentElement.classList.add('js');
 
-  /* Mobile menu: close after choosing a link, clicking outside, or Escape. */
-  const navMore = document.querySelector('.nav-more');
-  if (navMore) {
-    const closeMenu = () => { navMore.open = false; };
-    navMore.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
-    document.addEventListener('click', (event) => {
-      if (navMore.open && !navMore.contains(event.target)) closeMenu();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navMore.open) {
-        closeMenu();
-        const summary = navMore.querySelector('summary');
-        if (summary) summary.focus();
-      }
-    });
-  }
-
   /* Copy buttons for the Sileo repository URL and checksums. */
   const copyText = async (text) => {
     if (navigator.clipboard && window.isSecureContext) {

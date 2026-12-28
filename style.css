@@ -1265,83 +1265,6 @@ code {
   font-weight: 700;
 }
 
-/* --- Mobile menu drawer ------------------------------------------------ */
-.nav-more {
-  position: relative;
-  display: none;
-}
-
-.nav-more summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: rgba(14, 24, 43, 0.72);
-  color: var(--text);
-  font-size: 0.86rem;
-  font-weight: 650;
-  line-height: 1.2;
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-}
-
-.nav-more summary::-webkit-details-marker {
-  display: none;
-}
-
-.nav-more summary::after {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  opacity: 0.75;
-  transform: rotate(45deg) translateY(-1px);
-  transition: transform 0.15s ease;
-}
-
-.nav-more[open] summary::after {
-  transform: rotate(-135deg) translate(-1px, -1px);
-}
-
-.nav-more-panel {
-  position: absolute;
-  top: calc(100% + 0.65rem);
-  right: 0;
-  z-index: 60;
-  display: grid;
-  min-width: 13.5rem;
-  padding: 0.5rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: rgba(8, 15, 28, 0.98);
-  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.9);
-}
-
-.site-nav .nav-more-panel a {
-  padding: 0.65rem 0.75rem;
-  border-radius: var(--radius-sm);
-  color: var(--text-soft);
-  font-size: 0.9rem;
-  font-weight: 550;
-}
-
-.site-nav .nav-more-panel a:hover,
-.site-nav .nav-more-panel a:focus-visible {
-  background: rgba(34, 211, 238, 0.09);
-  color: var(--text);
-}
-
-.site-nav .nav-more-panel .nav-more-cta {
-  margin-bottom: 0.3rem;
-  border-bottom: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  color: var(--cyan);
-}
-
 /* --- Copy buttons ------------------------------------------------------- */
 .code-copy {
   position: relative;
@@ -1665,10 +1588,6 @@ code {
     display: none;
   }
 
-  .nav-more {
-    display: block;
-  }
-
   .feature-grid {
     grid-template-columns: 1fr;
   }
@@ -1739,7 +1658,6 @@ code {
     gap: 0.5rem;
   }
 
-  .nav-more summary,
   .site-nav .nav-cta {
     padding: 0.45rem 0.65rem;
     font-size: 0.82rem;

@@ -185,7 +185,7 @@ Chameleon is licensed **per device**. One licence file is bound to one device co
 
 This repository holds the public website, companion-app screenshots and the static package source. The application source code is not published here.
 
-- `index.html`, `style.css`, `site.js`, `assets/` — public marketing site (static HTML/CSS with a small local script for the mobile menu, copy buttons and screenshot lightbox; no external requests)
+- `index.html`, `style.css`, `site.js`, `assets/` — public marketing site (static HTML/CSS with a small local script for the copy buttons and screenshot lightbox; no external requests)
 - `repo/` — static Sileo/Zebra source: `Packages`, `Release` and the current `.deb`
 - `scripts/build.sh` — rebuilds the package index from a staged `.deb`
 - `vercel.json` — static deployment configuration, caching and security headers
