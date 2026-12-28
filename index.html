@@ -7,8 +7,45 @@
   <meta name="theme-color" content="#050913">
   <title>Chameleon — per-app containers for rootless iOS</title>
   <meta name="description" content="Chameleon gives one app several independent logins and data sets on a rootless jailbreak. Separate containers, keychain namespaces, per-container identity, proxy and location, switched by a root daemon.">
+  <link rel="canonical" href="https://chameleon-tweak.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chameleon">
+  <meta property="og:title" content="Chameleon — per-app containers for rootless iOS">
+  <meta property="og:description" content="One app. As many phones as you need. Separate containers, keychain namespaces, identity, proxy and location for rootless iOS 15.0–17.3.1, 18.7.1 and 26.0–26.0.1.">
+  <meta property="og:url" content="https://chameleon-tweak.vercel.app/">
+  <meta property="og:image" content="https://chameleon-tweak.vercel.app/assets/readme/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chameleon — one app, as many phones as you need. Per-app containers for rootless iOS.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chameleon — per-app containers for rootless iOS">
+  <meta name="twitter:description" content="One app. As many phones as you need. Per-app containers for rootless iOS.">
+  <meta name="twitter:image" content="https://chameleon-tweak.vercel.app/assets/readme/og-card.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Chameleon",
+    "alternateName": "Chameleon Tweak",
+    "description": "Per-app containers for rootless iOS: separate logins, keychain namespaces, app-visible identity, proxy and location, switched by a root daemon.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "iOS 15.0–17.3.1, iOS 18.7.1, iOS 26.0–26.0.1 (arm64, rootless)",
+    "softwareVersion": "1.9.81",
+    "downloadUrl": "https://chameleon-tweak.vercel.app/repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb",
+    "installUrl": "https://chameleon-tweak.vercel.app/repo/",
+    "url": "https://chameleon-tweak.vercel.app/",
+    "image": "https://chameleon-tweak.vercel.app/assets/readme/og-card.jpg",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Chameleon",
+      "url": "https://chameleon-tweak.vercel.app/"
+    }
+  }
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +64,18 @@
         <a class="nav-link" href="#status">Evidence</a>
         <a class="nav-link" href="#faq">FAQ</a>
         <a class="nav-cta" href="#install">Install</a>
+        <details class="nav-more">
+          <summary>Menu</summary>
+          <div class="nav-more-panel">
+            <a href="#features">Features</a>
+            <a href="#app">The app</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#status">Evidence</a>
+            <a href="#faq">FAQ</a>
+            <a class="nav-more-cta" href="#install">Install</a>
+            <a href="repo/">Sileo / Zebra repo</a>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -61,13 +110,13 @@
               </svg>
               Download latest .deb
             </a>
-            <a class="btn btn-secondary" href="repo/">
+            <a class="btn btn-secondary" href="repo/#add">
               <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M5 5h14v4H5zM5 11h14v4H5zM5 17h14v2H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
                 <circle cx="7.5" cy="7" r=".8" fill="currentColor"/>
                 <circle cx="7.5" cy="13" r=".8" fill="currentColor"/>
               </svg>
-              Install via Sileo (repo)
+              Sileo / Zebra repo
             </a>
           </div>
 
@@ -663,42 +712,42 @@
             Container management lives in the companion app: the overview of the live container
             with its proxy and location switches, the container's own settings, the identity editor
             and its device presets, and the device facts read from the phone itself. Captured from
-            1.9.81 on the test device (iPhone 8, iOS 15.8).
+            1.9.81 on the test device (iPhone 7, iPhone9,3, iOS 15.8).
           </p>
           <p class="section-note">
-            The serial, UDID and ECID on the Settings screen are hidden here; the values on the
-            Device Identity screen are the mock answers the application is given, not the phone's
-            own.
+            Tap or click any screenshot to open it larger. The serial, UDID and ECID on the
+            Settings screen are hidden here; the values on the Device Identity screen are the mock
+            answers the application is given, not the phone's own.
           </p>
         </div>
         <div class="shots">
           <figure class="shot">
-            <a class="shot-frame" href="assets/app/overview.jpg" aria-label="Overview, larger">
-              <img src="assets/app/overview.jpg" width="720" height="1561" alt="Chameleon's Overview screen: the live container, Container 21 of Facebook, marked Running; the proxy and location switches on; the Your apps strip with Bolt, Google Drive, Facebook and an add tile; and the four tabs Overview, Apps, Containers, Settings.">
+            <a class="shot-frame" href="assets/app/overview.jpg" aria-label="Open the Overview screenshot larger">
+              <img src="assets/app/overview.jpg" width="720" height="1561" loading="lazy" decoding="async" alt="Chameleon's Overview screen: the live container, Container 21 of Facebook, marked Running; the proxy and location switches on; the Your apps strip with Bolt, Google Drive, Facebook and an add tile; and the four tabs Overview, Apps, Containers, Settings.">
             </a>
             <figcaption><strong>Overview</strong> The live container, the proxy and location switches, the enrolled apps and the four-tab bar.</figcaption>
           </figure>
           <figure class="shot">
-            <a class="shot-frame" href="assets/app/container-settings.jpg" aria-label="Container settings, larger">
-              <img src="assets/app/container-settings.jpg" width="720" height="1561" alt="The Container Settings screen for Container 3: the container id, the effective root path under the application's Library/Chameleon/Containers, a proxy configuration that is not configured and off, a location picker that is not configured and off, the device identity iPhone XS, and a Runtime hooks row in amber saying the runtime never ran in this process.">
+            <a class="shot-frame" href="assets/app/container-settings.jpg" aria-label="Open the Container settings screenshot larger">
+              <img src="assets/app/container-settings.jpg" width="720" height="1561" loading="lazy" decoding="async" alt="The Container Settings screen for Container 3: the container id, the effective root path under the application's Library/Chameleon/Containers, a proxy configuration that is not configured and off, a location picker that is not configured and off, the device identity iPhone XS, and a Runtime hooks row in amber saying the runtime never ran in this process.">
             </a>
             <figcaption><strong>Container settings</strong> Runtime for Container 3: proxy and location, the device identity it answers with, and the runtime hooks state. The effective root shows the payload the application is using.</figcaption>
           </figure>
           <figure class="shot">
-            <a class="shot-frame" href="assets/app/device-identity.jpg" aria-label="Device identity, larger">
-              <img src="assets/app/device-identity.jpg" width="720" height="1561" alt="The Device Identity screen: IDFV seed, serial number, IMEI, MEID, Wi-Fi MAC and carrier fields of the mock hardware set (carrier TIM, MCC 222, MNC 01, ISO country it), with a note that these values are returned to the selected application.">
+            <a class="shot-frame" href="assets/app/device-identity.jpg" aria-label="Open the Device identity screenshot larger">
+              <img src="assets/app/device-identity.jpg" width="720" height="1561" loading="lazy" decoding="async" alt="The Device Identity screen: IDFV seed, serial number, IMEI, MEID, Wi-Fi MAC and carrier fields of the mock hardware set (carrier TIM, MCC 222, MNC 01, ISO country it), with a note that these values are returned to the selected application.">
             </a>
             <figcaption><strong>Device identity</strong> A coherent mock hardware set - serial, IMEI, MEID, Wi-Fi MAC, carrier - answered to the selected application, never the real values.</figcaption>
           </figure>
           <figure class="shot">
-            <a class="shot-frame" href="assets/app/device-preset.jpg" aria-label="Device preset, larger">
-              <img src="assets/app/device-preset.jpg" width="720" height="1561" alt="A preset picker listing iPhone models from iPhone 12 mini to iPhone SE (3rd generation), explained as applying a coherent hardware set while regional and identifier fields stay unchanged.">
+            <a class="shot-frame" href="assets/app/device-preset.jpg" aria-label="Open the Device preset screenshot larger">
+              <img src="assets/app/device-preset.jpg" width="720" height="1561" loading="lazy" decoding="async" alt="A preset picker listing iPhone models from iPhone 12 mini to iPhone SE (3rd generation), explained as applying a coherent hardware set while regional and identifier fields stay unchanged.">
             </a>
             <figcaption><strong>Device preset</strong> Pick a coherent hardware set; regional and identifier fields are left alone.</figcaption>
           </figure>
           <figure class="shot">
-            <a class="shot-frame" href="assets/app/device-info.jpg" aria-label="Device information, larger">
-              <img src="assets/app/device-info.jpg" width="720" height="1561" alt="The Settings screen's device information: product type iPhone9,3, model number, regulatory model A1778, region code, device colour, product version 15.8 and build version 19H370, read from the device itself and never written to a profile or backup. The serial, UDID and ECID values are hidden on this page.">
+            <a class="shot-frame" href="assets/app/device-info.jpg" aria-label="Open the Device information screenshot larger">
+              <img src="assets/app/device-info.jpg" width="720" height="1561" loading="lazy" decoding="async" alt="The Settings screen's device information: product type iPhone9,3, model number, regulatory model A1778, region code, device colour, product version 15.8 and build version 19H370, read from the device itself and never written to a profile or backup. The serial, UDID and ECID values are hidden on this page.">
             </a>
             <figcaption><strong>Device information</strong> Facts read from the device itself and never written to a profile or backup. (Serial, UDID and ECID are hidden on this page.)</figcaption>
           </figure>        </div>
@@ -805,9 +854,12 @@
               The source is static: <code>Packages</code> and <code>Release</code> are plain text
               files. Add this URL in Sileo or Zebra:
             </p>
-            <!-- REPLACE: the deployed site origin. The same URL is written into
+            <!-- The deployed site origin. The same URL is written into
                  repo/Packages as Depiction/Homepage and appears in repo/index.html. -->
-            <code class="code-block">https://chameleon-tweak.vercel.app/repo/</code>
+            <div class="code-copy">
+              <code class="code-block">https://chameleon-tweak.vercel.app/repo/</code>
+              <button class="copy-btn" type="button" data-copy="https://chameleon-tweak.vercel.app/repo/" aria-label="Copy Sileo repository URL"><span data-copy-label>Copy</span></button>
+            </div>
             <ol class="install-list">
               <li><strong>Sileo:</strong> Sources → + → paste the URL → Add Source.</li>
               <li><strong>Zebra:</strong> Sources → + → paste the URL → Add.</li>
@@ -898,6 +950,17 @@
 
         <div class="faq">
           <details open>
+            <summary>What exactly is a container?</summary>
+            <p>
+              A container is one complete data set for an app: its Documents, Library, caches,
+              preferences and — with Container protection on — its keychain namespace. The app's
+              original data is the base container. Enrolling an app records the base and moves
+              nothing; every extra container starts empty and can carry its own identity, proxy,
+              location and isolation switches. Only one container is live for an app at a time.
+            </p>
+          </details>
+
+          <details>
             <summary>Does it need a jailbreak?</summary>
             <p>
               Yes. Chameleon is a rootless jailbreak tweak for arm64 on iOS 15.0–17.3.1,
@@ -1015,6 +1078,19 @@
     </section>
   </main>
 
+  <!-- Screenshot lightbox: the gallery links still open the JPEG directly without JavaScript. -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close screenshot viewer" data-lightbox-close>&times;</button>
+      <img class="lightbox-image" src="" alt="">
+      <div class="lightbox-bar">
+        <button class="lightbox-nav" type="button" data-lightbox-prev aria-label="Previous screenshot"><span aria-hidden="true">&larr;</span><span class="lightbox-nav-label"> Previous</span></button>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button class="lightbox-nav" type="button" data-lightbox-next aria-label="Next screenshot"><span class="lightbox-nav-label">Next </span><span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
@@ -1070,7 +1146,7 @@
 
       <div class="footer-bottom">
         <p>© 2026 Chameleon. Not affiliated with Apple, Sileo, Zebra, Dopamine, Google or Meta.</p>
-        <p>Static HTML and CSS. No external requests.</p>
+        <p>Static HTML, CSS and a little local JavaScript. No external requests or trackers.</p>
       </div>
     </div>
   </footer>

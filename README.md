@@ -9,11 +9,11 @@
 <p align="center">Per-app containers for rootless iOS · iOS 15.0–17.3.1, 18.7.1, 26.0–26.0.1 · arm64 · Version 1.9.81</p>
 
 <p align="center">
-  <a href="repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb"><b>Download latest .deb</b></a>
+  <a href="https://chameleon-tweak.vercel.app/repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb"><b>Download latest .deb</b></a>
   &nbsp;·&nbsp;
   <a href="#install">Install via Sileo / Zebra</a>
   &nbsp;·&nbsp;
-  <a href="repo/">Sileo repository page</a>
+  <a href="https://chameleon-tweak.vercel.app/repo/">Sileo repository page</a>
 </p>
 
 <a href="assets/readme/banner.jpg">
@@ -38,7 +38,7 @@ Chameleon gives a single app several complete data sets on a rootless iPhone —
 | <a href="assets/app/device-preset.jpg"><img src="assets/app/device-preset.jpg" width="230" alt="Device preset screen"></a> | <a href="assets/app/device-info.jpg"><img src="assets/app/device-info.jpg" width="230" alt="Device information screen"></a> |
 | **Device preset**<br><sub>Pick a coherent hardware set; regional and identifier fields are left alone.</sub> | **Device information**<br><sub>Facts read from the device itself and never written to a profile or backup. Serial, UDID and ECID are hidden on this page.</sub> |
 
-*Captured from 1.9.81 on the test device (iPhone 8, iOS 15.8). The values on the Device Identity screen are mock answers given to the application, not the phone's own.*
+*Captured from 1.9.81 on the test device (iPhone 7 / iPhone9,3, iOS 15.8). The values on the Device Identity screen are mock answers given to the application, not the phone's own.*
 
 ## Features
 
@@ -125,20 +125,20 @@ Chameleon installs as package **`com.flipanybag7.chameleon`** (`iphoneos-arm64`)
 
 ### Direct `.deb`
 
-1. Download [`com.flipanybag7.chameleon_latest_iphoneos-arm64.deb`](repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb) on the device.
+1. Download [`com.flipanybag7.chameleon_latest_iphoneos-arm64.deb`](https://chameleon-tweak.vercel.app/repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb) on the device.
 2. Open it in Sileo or Filza.
 3. Choose Sileo, confirm and install. Sileo resolves the declared dependencies.
 
-The download link is a stable link to the latest staged package; [`repo/debs/`](repo/debs/) also holds the versioned `.deb`.
+The download link is a stable link to the latest staged package. The [repository page](https://chameleon-tweak.vercel.app/repo/) also links the versioned `.deb`, `Packages`, `Release` and the package SHA-256 checksum.
 
 ### Sileo / Zebra repository
 
-The source is static: `Packages` and `Release` are plain text files. Deploy this repository as a static site (for example on Vercel with Root Directory `.` and build command `bash scripts/build.sh`), then add the deployed `/repo/` URL in Sileo or Zebra:
+The live source is **https://chameleon-tweak.vercel.app/repo/**. It is static: `Packages` and `Release` are plain text files served from this repository's `repo/` directory and rebuilt at deploy time by `bash scripts/build.sh`.
 
-- **Sileo:** Sources → `+` → paste the URL → **Add Source**
-- **Zebra:** Sources → `+` → paste the URL → **Add**
+- **Sileo:** Sources → `+` → paste `https://chameleon-tweak.vercel.app/repo/` → **Add Source**
+- **Zebra:** Sources → `+` → paste `https://chameleon-tweak.vercel.app/repo/` → **Add**
 
-Refresh, find **Chameleon** and install. Future packages appear as updates in the same source. The repository landing page is [`repo/index.html`](repo/index.html).
+Refresh, find **Chameleon** and install. Future packages appear as updates in the same source. The repository landing page is [chameleon-tweak.vercel.app/repo/](https://chameleon-tweak.vercel.app/repo/).
 
 ## Requirements & compatibility
 
@@ -185,10 +185,10 @@ Chameleon is licensed **per device**. One licence file is bound to one device co
 
 This repository holds the public website, companion-app screenshots and the static package source. The application source code is not published here.
 
-- `index.html`, `style.css`, `assets/` — public marketing site (static HTML/CSS/SVG, no JavaScript)
+- `index.html`, `style.css`, `site.js`, `assets/` — public marketing site (static HTML/CSS with a small local script for the mobile menu, copy buttons and screenshot lightbox; no external requests)
 - `repo/` — static Sileo/Zebra source: `Packages`, `Release` and the current `.deb`
 - `scripts/build.sh` — rebuilds the package index from a staged `.deb`
-- `vercel.json` — static deployment configuration
+- `vercel.json` — static deployment configuration, caching and security headers
 
 ## Local preview
 
@@ -197,6 +197,8 @@ python3 -m http.server 8080
 # site:              http://127.0.0.1:8080/
 # Sileo/Zebra page:  http://127.0.0.1:8080/repo/
 ```
+
+On a phone, tap any screenshot in the gallery to open it in the lightbox. The repository URL on the install cards and repo page has a **Copy** button.
 
 ---
 

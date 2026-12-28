@@ -6,9 +6,25 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050913">
   <title>Chameleon repo — Sileo / Zebra source</title>
-  <meta name="description" content="The static Sileo and Zebra source for Chameleon, per-app containers for rootless iOS.">
+  <meta name="description" content="The static Sileo and Zebra source for Chameleon, per-app containers for rootless iOS. Add the source, download the latest .deb and inspect the package metadata.">
+  <link rel="canonical" href="https://chameleon-tweak.vercel.app/repo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chameleon">
+  <meta property="og:title" content="Chameleon repo — Sileo / Zebra source">
+  <meta property="og:description" content="Add the Chameleon source in Sileo or Zebra, or download the latest .deb for rootless iOS 15.0–17.3.1, 18.7.1 and 26.0–26.0.1.">
+  <meta property="og:url" content="https://chameleon-tweak.vercel.app/repo/">
+  <meta property="og:image" content="https://chameleon-tweak.vercel.app/assets/readme/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chameleon — per-app containers for rootless iOS.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chameleon repo — Sileo / Zebra source">
+  <meta name="twitter:description" content="Add the Chameleon source in Sileo or Zebra, or download the latest .deb.">
+  <meta name="twitter:image" content="https://chameleon-tweak.vercel.app/assets/readme/og-card.jpg">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../style.css">
+  <script src="../site.js" defer></script>
 </head>
 <body class="repo-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,6 +40,18 @@
         <a class="nav-link" href="../#features">Features</a>
         <a class="nav-link" href="../#status">Evidence</a>
         <a class="nav-cta" href="../">Back to site</a>
+        <details class="nav-more">
+          <summary>Menu</summary>
+          <div class="nav-more-panel">
+            <a href="../">Chameleon main site</a>
+            <a href="../#features">Features</a>
+            <a href="../#app">The app</a>
+            <a href="../#how-it-works">How it works</a>
+            <a href="../#status">Evidence</a>
+            <a href="../#install">Install</a>
+            <a href="../#faq">FAQ</a>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -78,7 +106,19 @@
             <dt>Licence</dt>
             <dd>per-device licence for container changes</dd>
           </div>
+          <div>
+            <dt>Package size</dt>
+            <dd>1.83 MiB (1,923,320 bytes)</dd>
+          </div>
         </dl>
+        <!-- Keep package size and SHA-256 in sync with repo/Packages when the version bumps. -->
+        <details class="checksum">
+          <summary>SHA-256 checksum</summary>
+          <div class="code-copy">
+            <code class="code-block">ee39456623047cd6963e41890d59a8527af5d4f23940adaf7bfe5110e5f86160</code>
+            <button class="copy-btn" type="button" data-copy="ee39456623047cd6963e41890d59a8527af5d4f23940adaf7bfe5110e5f86160" aria-label="Copy SHA-256 checksum"><span data-copy-label>Copy</span></button>
+          </div>
+        </details>
         <div class="repo-actions">
           <a class="btn btn-primary" href="debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb" download>
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -96,17 +136,25 @@
         </p>
       </article>
 
-      <article class="panel-card repo-install" aria-labelledby="add-title">
+      <article class="panel-card repo-install" id="add" aria-labelledby="add-title">
         <h2 id="add-title">Add to Sileo</h2>
         <p>
-          On the device, tap <strong>Add to Sileo</strong> below, or add this URL manually:
+          On the device, tap <strong>Add to Sileo</strong> below, or copy the URL and add it
+          manually in Sileo or Zebra:
         </p>
-        <!-- REPLACE: the deployed site origin. The same URL is in the main page's install
+        <!-- The deployed site origin. The same URL is in the main page's install
              section and in the Depiction/Homepage fields written by scripts/build.sh. -->
-        <code class="code-block">https://chameleon-tweak.vercel.app/repo/</code>
+        <div class="code-copy">
+          <code class="code-block">https://chameleon-tweak.vercel.app/repo/</code>
+          <button class="copy-btn" type="button" data-copy="https://chameleon-tweak.vercel.app/repo/" aria-label="Copy Sileo repository URL"><span data-copy-label>Copy</span></button>
+        </div>
         <a class="btn btn-primary" href="sileo://source/https://chameleon-tweak.vercel.app/repo/">
           Add to Sileo
         </a>
+        <p class="section-note">
+          The <strong>Add to Sileo</strong> button opens the Sileo app on an iPhone or iPad. On a
+          computer, copy the URL above instead.
+        </p>
         <ol class="repo-steps">
           <li><strong>Sileo:</strong> Sources → + → paste the URL → Add Source. Then refresh.</li>
           <li><strong>Zebra:</strong> Sources → + → paste the URL → Add. Then refresh.</li>
