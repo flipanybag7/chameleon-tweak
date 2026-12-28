@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="Chameleon logo">
+  <img src="assets/chameleon-logo.png" width="132" height="132" alt="Chameleon logo">
 </p>
 
 <h1 align="center">Chameleon</h1>
 
 <p align="center"><strong>One app. As many phones as you need.</strong></p>
 
-<p align="center">Per-app containers for rootless iOS · iOS 15–18 · arm64 · Version 1.9.81</p>
+<p align="center">Per-app containers for rootless iOS · iOS 15.0–17.3.1, 18.7.1, 26.0–26.0.1 · arm64 · Version 1.9.81</p>
 
 <p align="center">
   <a href="repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb"><b>Download latest .deb</b></a>
@@ -143,10 +143,10 @@ Refresh, find **Chameleon** and install. Future packages appear as updates in th
 ## Requirements & compatibility
 
 - A **rootless jailbreak** — there is no non-jailbroken or sandboxed mode; the daemon needs to open another app's data container.
-- **iOS 15–18, arm64**, installed under `/var/jb`.
+- **iOS 15.0–17.3.1, iOS 18.7.1 and iOS 26.0–26.0.1, arm64**, installed under `/var/jb`.
 - Dependencies: `ellekit | mobilesubstrate` for injection and `preferenceloader` for the Settings panel.
 - A **per-device licence** is required for container changes. Read-only status stays open; the device code and licence import are in **Settings → License**.
-- Published device evidence: **iPhone 7 (iPhone9,3), iOS 15.8, Dopamine rootless**. Rootless palera1n is plausible but untested; iOS 16 and newer are unexercised; nothing above iOS 18 is claimed.
+- Published device evidence: **iPhone 7 (iPhone9,3), iOS 15.8, Dopamine rootless**. The other supported versions are not yet in the published device evidence. Rootless palera1n is plausible but untested.
 
 ## Verification status
 

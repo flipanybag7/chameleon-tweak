@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#050913">
   <title>Chameleon — per-app containers for rootless iOS</title>
   <meta name="description" content="Chameleon gives one app several independent logins and data sets on a rootless jailbreak. Separate containers, keychain namespaces, per-container identity, proxy and location, switched by a root daemon.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -16,7 +16,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top">
-        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <img src="assets/chameleon-logo.png" alt="" width="36" height="36">
         <span class="brand-name">Chameleon</span>
         <span class="brand-sub">per-app containers</span>
       </a>
@@ -40,7 +40,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Rootless iOS 15–18 · arm64</p>
+          <p class="eyebrow">Rootless iOS 15.0–17.3.1 · 18.7.1 · 26.0–26.0.1 · arm64</p>
           <h1 id="hero-title">Chameleon</h1>
           <p class="tagline">One app. As many phones as you need.</p>
           <p class="lede">
@@ -826,7 +826,7 @@
           <h3>Requirements &amp; limits</h3>
           <ul class="check-list">
             <li><strong>A rootless jailbreak.</strong> There is no non-jailbroken or sandboxed mode; the daemon needs to open another app's data container.</li>
-            <li><strong>iOS 15–18, arm64.</strong> The package declares <code>firmware (&gt;= 15.0)</code> and installs under <code>/var/jb</code>. Published device evidence is iPhone9,3 (iPhone 7), iOS 15.8, Dopamine rootless. Rootless palera1n is plausible but untested; iOS 16 and newer are unexercised; nothing above iOS 18 is claimed.</li>
+            <li><strong>iOS 15.0–17.3.1, iOS 18.7.1 and iOS 26.0–26.0.1, arm64.</strong> The package declares <code>firmware (&gt;= 15.0)</code> and installs under <code>/var/jb</code>. Published device evidence is iPhone9,3 (iPhone 7), iOS 15.8, Dopamine rootless; the other supported versions are not yet in the published device evidence. Rootless palera1n is plausible but untested.</li>
             <li><strong>Dependencies:</strong> <code>ellekit | mobilesubstrate</code> for injection and <code>preferenceloader</code> for the Settings panel.</li>
             <li><strong>A per-device licence</strong> is required for container changes. Read-only status stays open. The device code and licence import are in Settings → License.</li>
             <li><strong>Package:</strong> <code>com.flipanybag7.chameleon</code> · <code>iphoneos-arm64</code> · this page describes 1.9.81.</li>
@@ -919,10 +919,10 @@
           <details open>
             <summary>Does it need a jailbreak?</summary>
             <p>
-              Yes. Chameleon is a rootless jailbreak tweak for arm64 iOS 15–18; there is no
-              non-jailbroken build. The tested environment is iOS 15.8 on an iPhone9,3 under
-              Dopamine. A rootless palera1n setup is plausible but is not what the device evidence
-              covers, and iOS 16 and newer are unexercised.
+              Yes. Chameleon is a rootless jailbreak tweak for arm64 on iOS 15.0–17.3.1,
+              iOS 18.7.1 and iOS 26.0–26.0.1; there is no non-jailbroken build. The tested
+              environment is iOS 15.8 on an iPhone9,3 under Dopamine. A rootless palera1n setup
+              is plausible but is not what the device evidence covers.
             </p>
           </details>
 
@@ -1001,10 +1001,11 @@
           <details>
             <summary>Which devices and iOS versions are covered?</summary>
             <p>
-              The package is <code>iphoneos-arm64</code> only, for rootless iOS 15–18, with
-              <code>firmware (&gt;= 15.0)</code>, <code>ellekit | mobilesubstrate</code> and
-              <code>preferenceloader</code>. Published device evidence: iPhone9,3 (iPhone 7), iOS
-              15.8, Dopamine. Newer versions and other devices are untested; treat them as unknown.
+              The package is <code>iphoneos-arm64</code> only, for rootless iOS 15.0–17.3.1,
+              iOS 18.7.1 and iOS 26.0–26.0.1, with <code>firmware (&gt;= 15.0)</code>,
+              <code>ellekit | mobilesubstrate</code> and <code>preferenceloader</code>.
+              Published device evidence: iPhone9,3 (iPhone 7), iOS 15.8, Dopamine. Other devices
+              and the remaining supported versions are not yet in the published device evidence.
             </p>
           </details>
 
@@ -1038,7 +1039,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#top">
-            <img src="assets/logo.svg" alt="" width="36" height="36">
+            <img src="assets/chameleon-logo.png" alt="" width="36" height="36">
             <span class="brand-name">Chameleon</span>
           </a>
           <p>
