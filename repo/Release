@@ -1,7 +1,7 @@
 Origin: Chameleon
 Label: Chameleon
 Suite: stable
-Version: 1.9.81
+Version: 1.9.82
 Codename: ios
 Architectures: iphoneos-arm64
 Components: main
