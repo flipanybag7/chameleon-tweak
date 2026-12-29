@@ -285,7 +285,8 @@ Description: Per-app containers for rootless iOS, switched by a root daemon
  proxy and location, iCloud/DeviceCheck/push isolation, a launch chooser and
  linked Google/Meta family containers. Rootless iOS 15.0-17.3.1, 18.7.1,
  26.0-26.0.1, arm64. Device evidence covers iOS 15.8 / iPhone9,3 / Dopamine
- for one app. A per-device licence is required for container changes.
+ for one app. Switching and container management are free; a per-device licence
+ unlocks the identity, fingerprint, proxy and location features.
 Depiction: $SITE_URL/repo/
 Homepage: $SITE_URL/
 

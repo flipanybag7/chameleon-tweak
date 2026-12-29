@@ -6,7 +6,7 @@
 
 <p align="center"><strong>One app. As many phones as you need.</strong></p>
 
-<p align="center">Per-app containers for rootless iOS · iOS 15.0–17.3.1, 18.7.1, 26.0–26.0.1 · arm64 · Version 1.9.82</p>
+<p align="center">Per-app containers for rootless iOS · iOS 15.0–17.3.1, 18.7.1, 26.0–26.0.1 · arm64 · Version 1.9.83</p>
 
 <p align="center">
   <a href="https://chameleon-tweak.vercel.app/repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb"><b>Download latest .deb</b></a>
@@ -24,7 +24,7 @@
 
 Chameleon gives a single app several complete data sets on a rootless iPhone — separate logins, caches, preferences and keychain namespaces, switched by a root daemon that journals and verifies every move. Create a second container for another account, then choose which one the app starts in. Each container can carry its own app-visible device answers, proxy, location and isolation options.
 
-> **Status:** all features described below are implemented and working in version 1.9.82. Container switching is device-verified on one app and one device. See [Verification status](#verification-status).
+> **Status:** all features described below are implemented and working in version 1.9.83. Container switching is device-verified on one app and one device. See [Verification status](#verification-status).
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ Chameleon gives a single app several complete data sets on a rootless iPhone —
 | <a href="assets/app/device-preset.jpg"><img src="assets/app/device-preset.jpg" width="230" alt="Device preset screen"></a> | <a href="assets/app/device-info.jpg"><img src="assets/app/device-info.jpg" width="230" alt="Device information screen"></a> |
 | **Device preset**<br><sub>Pick a coherent hardware set; regional and identifier fields are left alone.</sub> | **Device information**<br><sub>Facts read from the device itself and never written to a profile or backup. Serial, UDID and ECID are hidden on this page.</sub> |
 
-*Captured from 1.9.82 on the test device (iPhone 7 / iPhone9,3, iOS 15.8). The values on the Device Identity screen are mock answers given to the application, not the phone's own.*
+*Captured from 1.9.83 on the test device (iPhone 7 / iPhone9,3, iOS 15.8). The values on the Device Identity screen are mock answers given to the application, not the phone's own.*
 
 ## Features
 
@@ -53,7 +53,7 @@ A container is one application's whole data container. The root daemon owns the 
 
 ### Identity — per-container device identity & web fingerprint
 
-Each container can answer the device questions an app asks differently: model and marketing name, iOS version, serial number, IMEI/MEID, Wi-Fi MAC (en0), screen size and scale, memory, locale, timezone, carrier and IDFV. New containers start with a generated, internally consistent identity; a container with none of its own follows its profile.
+Each container can answer the device questions an app asks differently: model and marketing name, iOS version, serial number, IMEI/MEID, Wi-Fi MAC (en0), screen size and scale, memory, locale, timezone, carrier and IDFV. With a per-device licence, new containers start with a generated, internally consistent identity; without one, creation mints no aliases and identity stays off. A container with no identity record of its own follows its profile.
 
 Optional per-container web noise makes canvas pixels, audio samples and WebGL `readPixels` deterministic within a container and different between containers, and the in-app user agent's OS token follows the spoofed version.
 
@@ -63,7 +63,7 @@ Optional per-container web noise makes canvas pixels, audio samples and WebGL `r
 
 ### Logins — keychain & login isolation
 
-With Container protection on for a container, the Security framework's `SecItem*` entry points rewrite the attributes that identify a keychain item, so items written in one container are invisible in another. The base container keeps the app's original un-namespaced items, and a fresh container reads nothing from them. On iOS 18 the hooks install a few seconds after the app starts.
+With Container protection on for a container, the Security framework's `SecItem*` entry points rewrite the attributes that identify a keychain item, so items written in one container are invisible in another. The base container keeps the app's original un-namespaced items. On iOS 18 the hooks install a few seconds after the app starts, so during those first seconds an app in another container can still read the base container's un-namespaced items; once the hooks are active, a broad query from another container is refused instead of reaching them. (The 1.9.72 attempt to move the base's items was reverted in 1.9.74.)
 
 - Container protection is the keychain gate only: identity, proxy, location, web, push, iCloud and DeviceCheck each have their own switch on the container.
 - The namespace follows the container ID, not the app, so two apps sharing one container share it.
@@ -79,16 +79,16 @@ Each container can carry its own HTTP, HTTPS or SOCKS5 proxy, with optional cred
 
 ### Boundaries — iCloud, DeviceCheck & push isolation
 
-New containers default to presenting iCloud as unavailable — no ubiquity identity token or ubiquity container URL, and CloudKit reports no account — so the app behaves as iCloud-less and its iCloud-backed state stays with that container locally. They also default to DeviceCheck reporting unsupported, so the device's shared DeviceCheck token is not handed to the app. Push registration can be suppressed per container, so no APNs token is requested and two containers cannot be joined by the same token.
+New containers created with a licence default to presenting iCloud as unavailable — no ubiquity identity token or ubiquity container URL, and CloudKit reports no account — so the app behaves as iCloud-less and its iCloud-backed state stays with that container locally. They also default to DeviceCheck reporting unsupported, so the device's shared DeviceCheck token is not handed to the app. Push registration can be suppressed per container, so no APNs token is requested and two containers cannot be joined by the same token.
 
 - The Apple ID, iCloud Keychain, App Store receipt and server-side iCloud data are device facts and are not changed.
 - DeviceCheck's two bits are held by Apple and are not modified.
 - Push suppression is opt-in; local notifications and the permission prompt are untouched, and no fake token is issued.
-- iCloud/DeviceCheck isolation is on by default for new containers; older containers may have them off.
+- iCloud/DeviceCheck isolation is on by default for new containers created with a licence; an unlicensed creation leaves the paid isolation options off, and older containers may have them off.
 
 ### Launch — the launch chooser
 
-Turn on **Ask which container** for an app and it asks before its UI appears which container to use. The chooser offers each container, **Keep current**, **Add new container…** and **Delete container…**; a different choice hands the switch to the Chameleon app and reopens the app on that container. A container added from the chooser starts empty, with a fresh generated identity, no proxy and no location.
+Turn on **Ask which container** for an app and it asks before its UI appears which container to use. The chooser offers each container, **Keep current**, **Add new container…** and **Delete container…**; a different choice hands the switch to the Chameleon app and reopens the app on that container. A container added from the chooser starts empty. With a licence it gets a fresh generated identity; without one it gets no identity or aliases. Proxy and location stay off either way.
 
 - It only appears for an app with at least two containers and when the switch is on; an app already running is not asked.
 - The choice needs the companion app installed because only binaries inside its bundle may ask the daemon to mutate.
@@ -113,7 +113,7 @@ The Settings panel is a client of the daemon: it reports connection, version, li
 ## How it works
 
 1. **Install the package.** Add the source in Sileo or Zebra, or download the `.deb` and open it in Sileo or Filza. The package installs the tweak, the root daemon, the companion app and the Settings panel.
-2. **Enroll the app, then create containers.** Pick an app and create a container. Enrollment records the base container and moves nothing; a new container starts empty with its own generated identity and its own iCloud/DeviceCheck options. Add, rename or delete containers from the companion app or the launch chooser.
+2. **Enroll the app, then create containers.** Pick an app and create a container. Enrollment records the base container and moves nothing; a new container starts empty. With a licence it gets its own generated identity and its own iCloud/DeviceCheck options; without one, identity, aliases and the isolation options stay off. Add, rename or delete containers from the companion app or the launch chooser.
 3. **Switch.** Choose the container you want. The daemon stops the app, parks the live data, installs the target's data, journals and verifies every move, then commits. If it cannot tell what is real, it stops and marks the app for recovery instead of guessing.
 4. **Launch.** Open the app. It reads the daemon's published state, resolves the live container and applies that container's keychain namespace, identity, proxy, location and isolation options. With **Ask which container** on, the chooser comes first.
 
@@ -150,7 +150,7 @@ Refresh, find **Chameleon** and install. Future packages appear as updates in th
 
 ## Verification status
 
-All features described in this README are implemented and working in version 1.9.82. The published device round covers container switching and enrollment on one app, one device and one jailbreak.
+All features described in this README are implemented and working in version 1.9.83. The published device round covers container switching and enrollment on one app, one device and one jailbreak.
 
 ### Verified on device
 

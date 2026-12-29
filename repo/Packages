@@ -1,12 +1,12 @@
 Package: com.flipanybag7.chameleon
 Name: Chameleon
-Version: 1.9.82
+Version: 1.9.83
 Architecture: iphoneos-arm64
-Filename: debs/com.flipanybag7.chameleon_1.9.82_iphoneos-arm64.deb
-Size: 1934818
-MD5sum: 397b652c6d0eabd65fb3c49c4f4dff0e
-SHA256: 59c5b930d9c5cd5ec8bf83b6b93926f9fe062c7d0afb8671debeedd07841a5b4
-SHA1: cb0bacf3acffc009bdb336adc06b32d969ea407b
+Filename: debs/com.flipanybag7.chameleon_1.9.83_iphoneos-arm64.deb
+Size: 1955506
+MD5sum: 2a30c59521a3c450cfaae45f1545ccb9
+SHA256: 76e9c7c079d4481cb4d38a5a17f64d2de90e1e1c76e1f9c12d6f20b5e5cbbbe1
+SHA1: fa18773642ee0184dce1793f3af882ab57510b9f
 Section: Tweaks
 Priority: optional
 Maintainer: flipanybag7
@@ -17,7 +17,8 @@ Description: Per-app containers for rootless iOS, switched by a root daemon
  proxy and location, iCloud/DeviceCheck/push isolation, a launch chooser and
  linked Google/Meta family containers. Rootless iOS 15.0-17.3.1, 18.7.1,
  26.0-26.0.1, arm64. Device evidence covers iOS 15.8 / iPhone9,3 / Dopamine
- for one app. A per-device licence is required for container changes.
+ for one app. Switching and container management are free; a per-device licence
+ unlocks the identity, fingerprint, proxy and location features.
 Depiction: https://chameleon-tweak.vercel.app/repo/
 Homepage: https://chameleon-tweak.vercel.app/
 
