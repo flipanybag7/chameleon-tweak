@@ -862,13 +862,41 @@
           </article>
         </div>
 
+        <div class="panel-card licence-split">
+          <h3>Free to switch. Licensed to spoof.</h3>
+          <div class="split-grid">
+            <div>
+              <h4>Free — no licence needed</h4>
+              <ul class="check-list">
+                <li>Enrolling an app and switching a container's data.</li>
+                <li>Creating, renaming, activating and deleting containers.</li>
+                <li>Container protection (the keychain namespace gate).</li>
+                <li>Status, the report and the Settings panel's self-check.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Licensed — per device</h4>
+              <ul class="check-list">
+                <li>Per-container device identity and the identity aliases.</li>
+                <li>Web fingerprint noise.</li>
+                <li>Per-container proxy and location.</li>
+                <li>iCloud, DeviceCheck and push isolation options.</li>
+              </ul>
+              <p class="section-note">
+                One licence file is bound to one device code, checked offline; the device code and
+                the licence import are in Settings → License.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div class="panel-card requirements">
           <h3>Requirements &amp; limits</h3>
           <ul class="check-list">
             <li><strong>A rootless jailbreak.</strong> There is no non-jailbroken or sandboxed mode; the daemon needs to open another app's data container.</li>
             <li><strong>iOS 15.0–17.3.1, iOS 18.7.1 and iOS 26.0–26.0.1, arm64.</strong> The package declares <code>firmware (&gt;= 15.0)</code> and installs under <code>/var/jb</code>. Published device evidence is iPhone9,3 (iPhone 7), iOS 15.8, Dopamine rootless; the other supported versions are not yet in the published device evidence. Rootless palera1n is plausible but untested.</li>
             <li><strong>Dependencies:</strong> <code>ellekit | mobilesubstrate</code> for injection and <code>preferenceloader</code> for the Settings panel.</li>
-            <li><strong>A per-device licence</strong> is required for container changes. Read-only status stays open. The device code and licence import are in Settings → License.</li>
+            <li><strong>Switching and container management are free.</strong> Log into a second account in another container and switch between them without a licence. <strong>A per-device licence</strong> unlocks the identity, fingerprint, proxy and location features; one licence file is bound to one device code and checked offline. The device code and licence import are in Settings → License.</li>
             <li><strong>Package:</strong> <code>com.flipanybag7.chameleon</code> · <code>iphoneos-arm64</code> · this page describes 1.9.81.</li>
           </ul>
           <p class="warning">
@@ -1056,9 +1084,13 @@
           <details>
             <summary>Is Chameleon licensed?</summary>
             <p>
-              Yes. One licence is bound to one device and verified offline. Container changes
-              require a valid licence; read-only status stays open. The device code and the licence
-              import are in Settings → License.
+              Switching a container's data and managing containers is free — no licence is needed to
+              enroll an app, create, switch, rename or delete containers, or to use container
+              protection. The identity and fingerprint features need a per-device licence: one
+              licence file is bound to one device code and verified offline, and it unlocks the
+              per-container device identity, web fingerprint, proxy and location, and the iCloud,
+              DeviceCheck and push isolation options. The device code and the licence import are
+              in Settings → License.
             </p>
           </details>
         </div>
@@ -1125,9 +1157,9 @@
             <li><strong>Version</strong> 1.9.81</li>
           </ul>
           <p class="footer-licence">
-            Chameleon is licensed per device. One licence file is bound to one device code and
-            checked offline; container changes require a valid licence, while read-only status
-            stays open. The device code and licence import are in Settings → License.
+            Container switching and management are free. The identity, fingerprint, proxy and
+            location features need a per-device licence: one licence file bound to one device code
+            and checked offline. The device code and licence import are in Settings → License.
           </p>
         </div>
       </div>

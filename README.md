@@ -145,7 +145,7 @@ Refresh, find **Chameleon** and install. Future packages appear as updates in th
 - A **rootless jailbreak** — there is no non-jailbroken or sandboxed mode; the daemon needs to open another app's data container.
 - **iOS 15.0–17.3.1, iOS 18.7.1 and iOS 26.0–26.0.1, arm64**, installed under `/var/jb`.
 - Dependencies: `ellekit | mobilesubstrate` for injection and `preferenceloader` for the Settings panel.
-- A **per-device licence** is required for container changes. Read-only status stays open; the device code and licence import are in **Settings → License**.
+- **Switching and container management are free.** A **per-device licence** unlocks the identity, fingerprint, proxy and location features; the device code and licence import are in **Settings → License**.
 - Published device evidence: **iPhone 7 (iPhone9,3), iOS 15.8, Dopamine rootless**. The other supported versions are not yet in the published device evidence. Rootless palera1n is plausible but untested.
 
 ## Verification status
@@ -179,7 +179,7 @@ To get data back, switch back to the original container — its data is parked t
 
 ## Licence
 
-Chameleon is licensed **per device**. One licence file is bound to one device code and checked offline. Container changes require a valid licence, while read-only status stays open. The device code and licence import are in **Settings → License**.
+Container switching and container management are free: enrolling an app, creating, switching, renaming or deleting containers and using container protection need no licence. The **identity, fingerprint, proxy and location** features — per-container device identity and aliases, web fingerprint noise, per-container proxy and location, and the iCloud, DeviceCheck and push isolation options — need a **per-device licence**: one licence file bound to one device code and checked offline. The device code and licence import are in **Settings → License**.
 
 ## Repository contents
 

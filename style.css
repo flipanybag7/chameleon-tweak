@@ -755,6 +755,32 @@ code {
   font-size: 1.05rem;
 }
 
+.licence-split h4 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.split-grid .section-note {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 760px) {
+  .split-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
 .requirements .check-list {
   gap: 0.55rem;
 }
