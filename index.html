@@ -34,7 +34,7 @@
     "description": "Per-app containers for rootless iOS: separate logins, keychain namespaces, app-visible identity, proxy and location, switched by a root daemon.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "iOS 15.0–17.3.1, iOS 18.7.1, iOS 26.0–26.0.1 (arm64, rootless)",
-    "softwareVersion": "1.9.84",
+    "softwareVersion": "1.9.85",
     "downloadUrl": "https://chameleon-tweak.vercel.app/repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb",
     "installUrl": "https://chameleon-tweak.vercel.app/repo/",
     "url": "https://chameleon-tweak.vercel.app/",
@@ -111,14 +111,14 @@
           <p class="hero-meta">
             <!-- Version text: update this string when ios/control bumps. The package
                  index is regenerated from ios/control by scripts/build.sh. -->
-            <span class="meta-pill">Version 1.9.84</span>
+            <span class="meta-pill">Version 1.9.85</span>
             <span>iphoneos-arm64</span>
             <span class="meta-sep" aria-hidden="true"></span>
             <a href="#status">Verification status</a>
           </p>
           <p class="hero-fineprint">
             App-visible identity only: the modem, the network and Apple still see the real device.
-            All features below are implemented and working in 1.9.84; container switching is
+            All features below are implemented and working in 1.9.85; container switching is
             device-verified for one app on one device.
           </p>
         </div>
@@ -227,11 +227,11 @@
           <p class="section-lede">
             A container is one application's whole data container. The root daemon owns the
             store outside every app home, parks the outgoing data and installs the incoming
-            data one top-level entry at a time. Everything below describes 1.9.84; the limits
+            data one top-level entry at a time. Everything below describes 1.9.85; the limits
             travel with the capability.
           </p>
           <p class="section-note">
-            All features below are implemented and working in 1.9.84. Container switching is
+            All features below are implemented and working in 1.9.85. Container switching is
             device-verified for one app on one device.
             <a href="#status">Read where the evidence stands</a>.
           </p>
@@ -706,7 +706,7 @@
             Container management lives in the companion app: the overview of the live container
             with its proxy and location switches, the container's own settings, the identity editor
             and its device presets, and the device facts read from the phone itself. Captured from
-            1.9.84 on the test device (iPhone 7, iPhone9,3, iOS 15.8).
+            1.9.85 on the test device (iPhone 7, iPhone9,3, iOS 15.8).
           </p>
           <p class="section-note">
             Tap or click any screenshot to open it larger. The serial, UDID and ECID on the
@@ -904,7 +904,7 @@
             <li><strong>iOS 15.0–17.3.1, iOS 18.7.1 and iOS 26.0–26.0.1, arm64.</strong> The package declares <code>firmware (&gt;= 15.0)</code> and installs under <code>/var/jb</code>. Published device evidence is iPhone9,3 (iPhone 7), iOS 15.8, Dopamine rootless; the other supported versions are not yet in the published device evidence. Rootless palera1n is plausible but untested.</li>
             <li><strong>Dependencies:</strong> <code>ellekit | mobilesubstrate</code> for injection and <code>preferenceloader</code> for the Settings panel.</li>
             <li><strong>Switching and container management are free.</strong> Log into a second account in another container and switch between them without a licence. <strong>A per-device licence</strong> unlocks the identity, fingerprint, proxy and location features; one licence file is bound to one device code and checked offline. The device code and licence import are in Settings → License.</li>
-            <li><strong>Package:</strong> <code>com.flipanybag7.chameleon</code> · <code>iphoneos-arm64</code> · this page describes 1.9.84.</li>
+            <li><strong>Package:</strong> <code>com.flipanybag7.chameleon</code> · <code>iphoneos-arm64</code> · this page describes 1.9.85.</li>
           </ul>
           <p class="warning">
             <strong>Back up before you enroll.</strong> Chameleon moves app data. Back up the app's
@@ -923,7 +923,7 @@
           <p class="eyebrow">Reality check</p>
           <h2 id="status-title">Where the evidence stands.</h2>
           <p class="section-lede">
-            All features described on this page are implemented and working in version 1.9.84.
+            All features described on this page are implemented and working in version 1.9.85.
             The published device round covers container switching and enrollment on one app, one
             device and one jailbreak.
           </p>
@@ -957,7 +957,7 @@
         </div>
 
         <p class="section-note">
-          Version 1.9.84. All features described on this page are implemented and working in this
+          Version 1.9.85. All features described on this page are implemented and working in this
           release.
         </p>
       </div>
@@ -1161,7 +1161,7 @@
           <ul class="footer-list">
             <li><strong>Package</strong> <code>com.flipanybag7.chameleon</code></li>
             <li><strong>Architecture</strong> <code>iphoneos-arm64</code></li>
-            <li><strong>Version</strong> 1.9.84</li>
+            <li><strong>Version</strong> 1.9.85</li>
           </ul>
           <p class="footer-licence">
             Container switching and management are free. The identity, fingerprint, proxy and
