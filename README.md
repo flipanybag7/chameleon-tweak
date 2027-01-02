@@ -6,7 +6,7 @@
 
 <p align="center"><strong>One app. As many phones as you need.</strong></p>
 
-<p align="center">Per-app containers for rootless iOS · iOS 15.0–17.3.1, 18.7.1, 26.0–26.0.1 · arm64 · Version 1.9.83</p>
+<p align="center">Per-app containers for rootless iOS · iOS 15.0–17.3.1, 18.7.1, 26.0–26.0.1 · arm64 · Version 1.9.84</p>
 
 <p align="center">
   <a href="https://chameleon-tweak.vercel.app/repo/debs/com.flipanybag7.chameleon_latest_iphoneos-arm64.deb"><b>Download latest .deb</b></a>
@@ -24,7 +24,7 @@
 
 Chameleon gives a single app several complete data sets on a rootless iPhone — separate logins, caches, preferences and keychain namespaces, switched by a root daemon that journals and verifies every move. Create a second container for another account, then choose which one the app starts in. Each container can carry its own app-visible device answers, proxy, location and isolation options.
 
-> **Status:** all features described below are implemented and working in version 1.9.83. Container switching is device-verified on one app and one device. See [Verification status](#verification-status).
+> **Status:** all features described below are implemented and working in version 1.9.84. Container switching is device-verified on one app and one device. See [Verification status](#verification-status).
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ Chameleon gives a single app several complete data sets on a rootless iPhone —
 | <a href="assets/app/device-preset.jpg"><img src="assets/app/device-preset.jpg" width="230" alt="Device preset screen"></a> | <a href="assets/app/device-info.jpg"><img src="assets/app/device-info.jpg" width="230" alt="Device information screen"></a> |
 | **Device preset**<br><sub>Pick a coherent hardware set; regional and identifier fields are left alone.</sub> | **Device information**<br><sub>Facts read from the device itself and never written to a profile or backup. Serial, UDID and ECID are hidden on this page.</sub> |
 
-*Captured from 1.9.83 on the test device (iPhone 7 / iPhone9,3, iOS 15.8). The values on the Device Identity screen are mock answers given to the application, not the phone's own.*
+*Captured from 1.9.84 on the test device (iPhone 7 / iPhone9,3, iOS 15.8). The values on the Device Identity screen are mock answers given to the application, not the phone's own.*
 
 ## Features
 
@@ -150,7 +150,7 @@ Refresh, find **Chameleon** and install. Future packages appear as updates in th
 
 ## Verification status
 
-All features described in this README are implemented and working in version 1.9.83. The published device round covers container switching and enrollment on one app, one device and one jailbreak.
+All features described in this README are implemented and working in version 1.9.84. The published device round covers container switching and enrollment on one app, one device and one jailbreak.
 
 ### Verified on device
 
